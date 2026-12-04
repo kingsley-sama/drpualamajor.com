@@ -1,0 +1,19 @@
+:root{
+/* Navy — primary. #0C2340 sampled from the live site (Ellipse-10 bullet / brand background). */
+--navy-950:#071629;--navy-900:#0C2340;--navy-800:#16335A;--navy-700:#234873;--navy-600:#3A5F8C;--navy-500:#5E7FA8;--navy-300:#A9BCD4;--navy-200:#CAD6E5;--navy-100:#E6ECF4;--navy-50:#F3F6FA;
+/* Gold — the "ignite" spark accent. Use sparingly: one moment per screen. */
+--gold-700:#8A6220;--gold-600:#A97A2A;--gold-500:#C8963E;--gold-400:#D9AE5E;--gold-300:#E8CB8E;--gold-100:#F7EEDC;--gold-50:#FBF7EE;
+/* Neutrals — warm-leaning whites and cool greys */
+--white:#FFFFFF;--paper:#FAFAF7;--stone-100:#F3F2EE;--stone-200:#E7E6E1;--grey-300:#D3D6DC;--grey-400:#A3AAB5;--grey-500:#7B8494;--grey-600:#5A6474;--grey-700:#3E4756;--ink:#141C28;
+/* Semantic */
+--green-600:#2E7D5B;--green-100:#E3F2EA;--amber-600:#B7791F;--amber-100:#FBF0DC;--red-600:#B42318;--red-100:#FCE8E6;
+
+/* Semantic aliases */
+--bg-page:var(--white);--bg-subtle:var(--paper);--bg-muted:var(--stone-100);--bg-inverse:var(--navy-900);--bg-accent:var(--gold-50);
+--surface-card:var(--white);--surface-raised:var(--white);--surface-tint:var(--navy-50);
+--text-strong:var(--navy-900);--text-body:var(--ink);--text-muted:var(--grey-600);--text-subtle:var(--grey-500);--text-inverse:var(--white);--text-inverse-muted:var(--navy-200);--text-accent:var(--gold-700);--text-link:var(--navy-900);
+--border-subtle:var(--stone-200);--border-default:var(--grey-300);--border-strong:var(--navy-900);--border-inverse:rgba(255,255,255,.16);
+--action-primary:var(--navy-900);--action-primary-hover:var(--navy-800);--action-primary-press:var(--navy-950);--action-accent:var(--gold-500);--action-accent-hover:var(--gold-400);
+--focus-ring:0 0 0 3px var(--white),0 0 0 5px var(--gold-500);
+--status-success:var(--green-600);--status-success-bg:var(--green-100);--status-warning:var(--amber-600);--status-warning-bg:var(--amber-100);--status-error:var(--red-600);--status-error-bg:var(--red-100);--status-info:var(--navy-700);--status-info-bg:var(--navy-50);
+}

@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Dr. Paul Amajor, MD, FACHE</title>
+  <link rel="stylesheet" href="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/tokens/base.css">
+  <link rel="stylesheet" href="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/styles.css">
+  <script src="_ds/dr-paul-amajor-design-system-711deaeb-8358-4294-9bfa-ffc61a51fc13/_ds_bundle.js"></script>
+  <style>
+    html{scroll-behavior:smooth}
+    a{color:var(--navy-900)}
+    a:hover{color:var(--navy-700)}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--white);display:flex;flex-direction:column">
+
+<sc-if value="{{ headerInFlow }}" hint-placeholder-val="{{ false }}">
+  <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.SiteHeader" logo-src="assets/logo-navy.png" links="{{ navLinks }}" active="{{ page }}" cta="{{ headerCta }}" on-navigate="{{ go }}" hint-size="100%,76px"></x-import>
+</sc-if>
+<sc-if value="{{ headerOverlay }}" hint-placeholder-val="{{ true }}">
+  <div style="{{ headerWrapStyle }}">
+    <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.SiteHeader" logo-src="assets/logo-navy.png" links="{{ navLinks }}" active="{{ page }}" cta="{{ headerCta }}" on-navigate="{{ go }}" sticky="{{ false }}" hint-size="100%,76px"></x-import>
+  </div>
+</sc-if>
+<sc-if value="{{ splitNav }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ dropOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeDrop }}" style="position:fixed;inset:0;z-index:59"></div>
+  </sc-if>
+  <header style="{{ splitBarStyle }}">
+    <div style="position:relative;max-width:var(--container-wide);margin:0 auto;padding:0 var(--gutter)">
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <div style="height:104px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px">
+          <nav style="display:flex;gap:12px;justify-self:start">
+            <sc-for list="{{ splitLeft }}" as="l" hint-placeholder-count="2">
+              <a href="#" onClick="{{ l.go }}" style="height:64px;padding:0 28px;display:flex;align-items:center;background:rgba(7,22,41,.32);border:1px solid rgba(255,255,255,.16);border-radius:4px;backdrop-filter:blur(8px);color:var(--white);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:background 140ms,border-color 140ms" style-hover="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.42);color:var(--white)">{{ l.label }}</a>
+            </sc-for>
+          </nav>
+          <a href="#" onClick="{{ nav.home }}" style="display:flex;align-items:center;justify-self:center;text-decoration:none"><span aria-label="Dr. Paul Amajor" style="display:flex;flex-direction:column;align-items:flex-start;color:var(--white);font-family:var(--font-sans);text-transform:uppercase;line-height:.88"><span style="font-size:11px;font-weight:700;letter-spacing:.06em">Dr.</span><span style="font-size:28px;font-weight:900;letter-spacing:.02em">Paul</span><span style="font-size:28px;font-weight:900;letter-spacing:-0.005em">Amajor</span></span></a>
+          <div style="display:flex;gap:12px;justify-self:end">
+            <a href="#" onClick="{{ nav.speaking }}" style="height:64px;padding:0 28px;display:flex;align-items:center;background:rgba(7,22,41,.32);border:1px solid var(--gold-400);border-radius:4px;backdrop-filter:blur(8px);color:var(--gold-300);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap;transition:background 140ms,color 140ms" style-hover="background:var(--gold-500);color:var(--navy-950)">Book Dr. Paul</a>
+            <button onClick="{{ toggleDrop }}" aria-label="{{ dropLabel }}" aria-expanded="{{ dropOpen }}" style="width:76px;height:64px;display:flex;align-items:center;justify-content:center;background:rgba(7,22,41,.32);border:1px solid rgba(255,255,255,.16);border-radius:4px;backdrop-filter:blur(8px);color:var(--white);cursor:pointer;transition:background 140ms,border-color 140ms" style-hover="background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.42)">
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="{{ dropIcon }}" size="{{ 22 }}" hint-size="22px,22px"></x-import>
+            </button>
+          </div>
+        </div>
+        <sc-if value="{{ dropOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:96px;right:var(--gutter);width:340px;background:var(--navy-950);border:1px solid rgba(255,255,255,.14);border-radius:8px;box-shadow:var(--shadow-3);padding:12px;display:flex;flex-direction:column">
+            <sc-for list="{{ splitMore }}" as="l" hint-placeholder-count="5">
+              <a href="#" onClick="{{ l.go }}" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 16px;border-radius:4px;color:var(--white);text-decoration:none;transition:background 140ms" style-hover="background:rgba(255,255,255,.07);color:var(--white)">
+                <span style="display:flex;flex-direction:column;gap:2px">
+                  <span style="font-size:17px;font-weight:600;letter-spacing:-0.01em">{{ l.label }}</span>
+                  <span style="font-size:13px;color:var(--navy-200)">{{ l.desc }}</span>
+                </span>
+                <span style="color:var(--gold-400)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="arrow-up-right" size="{{ 18 }}" hint-size="18px,18px"></x-import></span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{ narrowNav }}" hint-placeholder-val="{{ false }}">
+        <div style="height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+          <a href="#" onClick="{{ nav.home }}" style="display:flex;align-items:center;text-decoration:none"><span aria-label="Dr. Paul Amajor" style="display:flex;flex-direction:column;align-items:flex-start;color:var(--white);font-family:var(--font-sans);text-transform:uppercase;line-height:.88"><span style="font-size:9px;font-weight:700;letter-spacing:.06em">Dr.</span><span style="font-size:22px;font-weight:900;letter-spacing:.02em">Paul</span><span style="font-size:22px;font-weight:900;letter-spacing:-0.005em">Amajor</span></span></a>
+          <button onClick="{{ openMenu }}" aria-label="Open menu" style="width:72px;height:64px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:4px;color:var(--white);cursor:pointer">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="menu" size="{{ 22 }}" hint-size="22px,22px"></x-import>
+          </button>
+        </div>
+      </sc-if>
+    </div>
+  </header>
+</sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;z-index:90;background:var(--navy-950);display:flex;flex-direction:column;padding:0 var(--gutter) 40px;overflow:auto">
+    <div style="height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.16)">
+      <span aria-label="Dr. Paul Amajor" style="display:flex;flex-direction:column;align-items:flex-start;color:var(--white);font-family:var(--font-sans);text-transform:uppercase;line-height:.88"><span style="font-size:7px;font-weight:700;letter-spacing:.06em">Dr.</span><span style="font-size:18px;font-weight:900;letter-spacing:.02em">Paul</span><span style="font-size:18px;font-weight:900;letter-spacing:-0.005em">Amajor</span></span>
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.IconButton" icon="x" label="Close menu" variant="inverse" on-click="{{ closeMenu }}" hint-size="44px,44px"></x-import>
+    </div>
+    <nav style="display:flex;flex-direction:column;padding-top:24px">
+      <sc-for list="{{ heroLinks }}" as="l" hint-placeholder-count="7">
+        <a href="#" onClick="{{ l.go }}" style="color:var(--white);text-decoration:none;font-size:32px;font-weight:700;letter-spacing:-0.02em;padding:12px 0">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="margin-top:28px">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" variant="accent" size="lg" full-width="{{ true }}" icon-right="arrow-right" on-click="{{ nav.speaking }}" hint-size="100%,58px">Book Dr. Paul</x-import>
+    </div>
+  </div>
+</sc-if>
+
+<main style="flex:1">
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+
+  <!-- Hero: contained (white-first) -->
+  <sc-if value="{{ heroContained }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Home — hero" style="padding:clamp(48px,7vw,96px) 0 0;background:var(--white)">
+      <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:clamp(28px,5vw,72px);align-items:end">
+          <div style="display:flex;flex-direction:column;gap:28px">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Dr. Paul Amajor, MD, FACHE</x-import>
+            <h1 style="font-size:var(--fs-display-xl);line-height:var(--lh-display-xl);letter-spacing:var(--ls-display-xl)">Break limitations. Build confidence. <em class="serif" style="color:var(--gold-600)">Rise into purpose.</em></h1>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:28px;padding-bottom:8px">
+            <p style="font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--text-muted);max-width:480px">Keynotes, coaching and mentorship from a physician-executive who has spent his career helping people and organizations step into their potential.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" icon-right="arrow-right" on-click="{{ nav.speaking }}" hint-size="180px,58px">Book Dr. Paul</x-import>
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" variant="secondary" icon-left="play" on-click="{{ playReel }}" hint-size="180px,58px">Watch the reel</x-import>
+            </div>
+          </div>
+        </div>
+
+        <div style="position:relative;margin-top:clamp(40px,6vw,72px);border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:21/9;min-height:320px;background:var(--stone-100)">
+          <sc-if value="{{ hasHeroVideo }}" hint-placeholder-val="{{ false }}">
+            <video ref="{{ heroVideoRef }}" src="{{ heroVideoSrc }}" poster="assets/photos/blog-busy-to-purposeful.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+          </sc-if>
+          <sc-if value="{{ noHeroVideo }}" hint-placeholder-val="{{ true }}">
+            <img src="assets/photos/blog-busy-to-purposeful.jpg" alt="Dr. Paul at a leadership roundtable" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </sc-if>
+          <div style="position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(to top,rgba(7,22,41,.72),rgba(7,22,41,0))"></div>
+          <div style="position:absolute;left:clamp(20px,3vw,36px);right:clamp(20px,3vw,36px);bottom:clamp(20px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+            <button onClick="{{ playReel }}" style="display:flex;align-items:center;gap:16px;background:none;border:0;padding:0;cursor:pointer;color:var(--white);text-align:left;font-family:var(--font-sans)">
+              <span style="width:64px;height:64px;flex:none;border-radius:999px;background:var(--white);color:var(--navy-900);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-3)">
+                <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="play" size="{{ 24 }}" hint-size="24px,24px"></x-import>
+              </span>
+              <span style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-300)">Showreel</span>
+                <span style="font-size:20px;font-weight:700;letter-spacing:-0.01em">On stage, in the boardroom, in the classroom</span>
+              </span>
+            </button>
+            <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);border-radius:var(--radius-lg);padding:12px 18px;box-shadow:var(--shadow-3)">
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Badge" tone="gold" hint-size="52px,24px">2023</x-import>
+              <span style="font-size:14px;font-weight:600;color:var(--navy-900);line-height:1.3">White House Lifetime<br>Achievement Award</span>
+            </div>
+          </div>
+          <sc-if value="{{ hasHeroVideo }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;top:16px;right:16px">
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.IconButton" icon="{{ heroToggleIcon }}" label="{{ heroToggleLabel }}" variant="inverse" size="sm" on-click="{{ toggleHero }}" hint-size="38px,38px"></x-import>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <!-- Hero: full-bleed -->
+  <sc-if value="{{ heroFull }}" hint-placeholder-val="{{ false }}">
+    <section data-screen-label="Home — hero" style="position:relative;min-height:max(680px,100svh);padding-top:clamp(140px,14vw,180px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--navy-950)">
+      <video ref="{{ heroVideoRef }}" src="{{ heroVideoSrc }}" poster="assets/photos/blog-busy-to-purposeful.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(7,22,41,.92) 0%,rgba(7,22,41,.55) 38%,rgba(7,22,41,.18) 70%,rgba(7,22,41,.55) 100%)"></div>
+
+      <sc-if value="{{ inlineNav }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:2">
+        <div style="max-width:var(--container-wide);margin:0 auto;padding:0 var(--gutter)">
+          <div style="height:88px;display:flex;align-items:center;justify-content:space-between;gap:32px;border-bottom:1px solid rgba(255,255,255,.16)">
+            <a href="#" onClick="{{ nav.home }}" style="display:flex;align-items:center;text-decoration:none"><span aria-label="Dr. Paul Amajor" style="display:flex;flex-direction:column;align-items:flex-start;color:var(--white);font-family:var(--font-sans);text-transform:uppercase;line-height:.88"><span style="font-size:10px;font-weight:700;letter-spacing:.06em">Dr.</span><span style="font-size:25px;font-weight:900;letter-spacing:.02em">Paul</span><span style="font-size:25px;font-weight:900;letter-spacing:-0.005em">Amajor</span></span></a>
+            <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+              <nav style="display:flex;align-items:center;gap:32px">
+                <sc-for list="{{ heroLinks }}" as="l" hint-placeholder-count="7">
+                  <a href="#" onClick="{{ l.go }}" style="color:rgba(255,255,255,.82);text-decoration:none;font-size:15px;font-weight:500;padding:8px 0;border-bottom:1.5px solid transparent;transition:color 140ms,border-color 220ms" style-hover="color:var(--white);border-bottom-color:var(--gold-400)">{{ l.label }}</a>
+                </sc-for>
+                <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="sm" variant="inverse" icon-right="arrow-right" on-click="{{ nav.speaking }}" hint-size="150px,38px">Book Dr. Paul</x-import>
+              </nav>
+            </sc-if>
+            <sc-if value="{{ narrowNav }}" hint-placeholder-val="{{ false }}">
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.IconButton" icon="menu" label="Open menu" variant="inverse" on-click="{{ openMenu }}" hint-size="44px,44px"></x-import>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <div style="position:relative;width:100%;max-width:var(--container-wide);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <span style="width:40px;height:3px;background:var(--gold-400);flex:none"></span>
+          <span style="color:var(--white);font-size:clamp(20px,2.2vw,30px);font-weight:800;letter-spacing:-0.01em;line-height:1.1">Dr. Paul Amajor<span style="color:var(--gold-300);font-weight:600;font-size:.7em;letter-spacing:.12em;margin-left:12px">MD, FACHE</span></span>
+        </div>
+        <h1 style="color: var(--white); font-size: clamp(56px,9vw,148px); line-height: .92; letter-spacing: -0.045em; max-width: 1280px; position: relative">Break limitations.<br>Build confidence.<br><em class="serif" style="color:var(--gold-300)">Rise into purpose.</em><div style="font-size: 16px; line-height: 1; font-family: Archivo, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; position: absolute; left: 237px; top: 202px">Your text here</div></h1>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap">
+          
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            
+            
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;width:100%;max-width:var(--container-wide);margin:clamp(32px,4vw,56px) auto 0;padding:0 var(--gutter)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.16)">
+          <div style="display:flex;align-items:center;gap:12px">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Badge" tone="gold" hint-size="52px,24px">2023</x-import>
+            <span style="font-size:14px;font-weight:600;color:var(--white)">White House Lifetime Achievement Award</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:20px">
+            <span style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy-200)">{{ heroVideoLabel }}</span>
+            <button onClick="{{ toggleHero }}" aria-label="{{ heroToggleLabel }}" style="height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--white);font-family:var(--font-sans);font-size:13px;font-weight:600;cursor:pointer" style-hover="background:rgba(255,255,255,.08);border-color:var(--white)">{{ heroToggleText }}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section style="padding:var(--section-y-tight) 0;border-bottom:1px solid var(--border-subtle)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.LogoStrip" title="Recognized by &amp; partnered with" logos="{{ partners }}" hint-size="100%,90px"></x-import>
+    </div>
+  </section>
+
+  <section data-screen-label="Home — intro" style="padding:var(--section-y) 0">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(40px,6vw,96px);align-items:center">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" ratio="4/5" placeholder="Portrait — Dr. Paul Amajor" hint-size="100%,560px"></x-import>
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Hi, I’m Dr. Paul</x-import>
+          <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">Physician. Executive. Mentor. <em class="serif">Minister.</em></h2>
+          <p style="font-size:var(--fs-body-l);line-height:var(--lh-body-l)">As a healthcare leader, philanthropist, executive strategist, and faith-driven speaker, I have the privilege of empowering the next generation of emerging leaders and organizations to break through limitations and redefine their potential.</p>
+          <p style="color:var(--text-muted)">Whether on stage, in the boardroom, or through mentorship, I share practical wisdom that impacts lives, careers, leadership, and faith.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--border-default);margin-top:8px">
+            <sc-for list="{{ credentials }}" as="c" hint-placeholder-count="4">
+              <div style="padding:18px 0;border-bottom:1px solid var(--border-default);display:flex;flex-direction:column;gap:4px;padding-right:16px">
+                <span style="font-weight:700;color:var(--navy-900);font-size:16px">{{ c.title }}</span>
+                <span style="font-size:14px;color:var(--text-muted)">{{ c.body }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.TextLink" on-click="{{ nav.about }}" hint-size="140px,24px">Read my story</x-import>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Home — watch" style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:720px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Watch &amp; listen</x-import>
+          <h2 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l)">Keynotes, conversations and <em class="serif">sermons.</em></h2>
+        </div>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.TextLink" on-click="{{ nav.media }}" hint-size="160px,24px">View all videos</x-import>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:32px;margin-top:var(--space-12);align-items:start">
+        <div onClick="{{ homeFeatured.play }}" style="display:flex;flex-direction:column;gap:18px;cursor:pointer;grid-column:span 2;min-width:0">
+          <div style="position:relative;border-radius:var(--radius-lg);overflow:hidden">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" src="{{ homeFeatured.image }}" ratio="16/9" placeholder="{{ homeFeatured.placeholder }}" hint-size="100%,420px"></x-import>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+              <span style="width:84px;height:84px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy-900);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-3)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="play" size="{{ 30 }}" hint-size="30px,30px"></x-import></span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-700)">{{ homeFeatured.category }}</span>
+            <h3 style="font-size:var(--fs-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)">{{ homeFeatured.title }}</h3>
+            <p style="color:var(--text-muted);max-width:620px">{{ homeFeatured.summary }}</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+          <sc-for list="{{ homeVideos }}" as="v" hint-placeholder-count="3">
+            <div onClick="{{ v.play }}" style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center;cursor:pointer;padding-bottom:24px;border-bottom:1px solid var(--border-subtle)">
+              <div style="position:relative;border-radius:10px;overflow:hidden">
+                <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" src="{{ v.image }}" ratio="16/10" radius="10px" placeholder=" " hint-size="140px,88px"></x-import>
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+                  <span style="width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy-900);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="play" size="{{ 16 }}" hint-size="16px,16px"></x-import></span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-700)">{{ v.category }}</span>
+                <span style="font-size:17px;font-weight:700;line-height:1.3;color:var(--navy-900);letter-spacing:-0.01em">{{ v.title }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Home — services" style="padding:var(--section-y) 0">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Work with Dr. Paul</x-import>
+        <h2 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l)">Three ways to <em class="serif">grow together.</em></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;margin-top:var(--space-12)">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.ServiceCard" icon="mic" title="Keynote speaking" body="Messages that blend real-world leadership, faith, and practical strategy — helping audiences break limitations and pursue purpose with clarity." cta-label="Book Dr. Paul" on-cta="{{ nav.speaking }}" hint-size="100%,340px"></x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.ServiceCard" icon="users" title="1:1 coaching &amp; mentorship" body="Gain clarity on your calling, career, and next steps. Confront fears, sharpen your focus, and build habits that move you to purposeful action." cta-label="Request a session" on-cta="{{ nav.coaching }}" hint-size="100%,340px"></x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.ServiceCard" tone="dark" icon="graduation-cap" title="Ignite Minds Foundation" body="Empowering Nigerian youth through education, opportunity, and socio-economic development — scholarships, mentorship and community initiatives." cta-label="Explore the foundation" on-cta="{{ nav.foundation }}" hint-size="100%,340px"></x-import>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Quote" author="Dr. Paul Amajor" hint-size="100%,240px">Consider this your invitation to journey with me — to grow, to lead, and to make a lasting difference in the lives of others.</x-import>
+    </div>
+  </section>
+
+  <section data-screen-label="Home — insights" style="padding:var(--section-y) 0">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Insights</x-import>
+          <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">Strategic thinking on leadership, health equity and purpose-driven living.</h2>
+        </div>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.TextLink" on-click="{{ nav.insights }}" hint-size="160px,24px">View all insights</x-import>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;margin-top:var(--space-12)">
+        <sc-for list="{{ homeArticles }}" as="a" hint-placeholder-count="3">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.ArticleCard" image="{{ a.image }}" category="{{ a.category }}" title="{{ a.title }}" excerpt="{{ a.excerpt }}" date="{{ a.date }}" read-time="{{ a.readTime }}" on-click="{{ a.open }}" hint-size="100%,460px"></x-import>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ ABOUT ============ -->
+<sc-if value="{{ is.about }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="About" style="padding:clamp(56px,8vw,112px) 0 var(--space-16)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:24px">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">About</x-import>
+      <h1 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l);max-width:960px">A life spent helping people <em class="serif">break through limitations.</em></h1>
+      <p style="font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--text-muted);max-width:680px">In hospitals, boardrooms, classrooms and churches — across the United States and Nigeria.</p>
+    </div>
+  </section>
+  <section style="padding:0 0 var(--section-y)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+      <div style="position:sticky;top:100px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" ratio="4/5" placeholder="Portrait — environmental, natural light" caption="Dr. Paul Amajor, MD, FACHE" hint-size="100%,560px"></x-import>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;font-size:var(--fs-body-l);line-height:var(--lh-body-l)">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">My story</x-import>
+        <p style="font-size:var(--fs-lead);color:var(--navy-900);font-weight:500">As a healthcare leader, philanthropist, executive strategist, and faith-driven speaker, I have the privilege of empowering the next generation of emerging leaders and organizations to break through limitations and redefine their potential.</p>
+        <p>Whether on stage, in the boardroom, or through mentorship, I thrive on sharing practical wisdom that impacts lives, careers, leadership, and faith.</p>
+        <p>My commitment is to give you clear strategies and actionable steps to clarify your direction, overcome fear and transform challenges into opportunities — ensuring you live with excellence and integrity.</p>
+        <div style="display:flex;flex-direction:column;margin-top:24px;border-top:1px solid var(--border-default)">
+          <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:48px minmax(140px,1fr) 2fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--border-default)">
+              <span style="font-size:14px;font-weight:700;color:var(--gold-600);font-variant-numeric:tabular-nums">{{ r.n }}</span>
+              <span style="font-weight:700;color:var(--navy-900);font-size:17px">{{ r.title }}</span>
+              <span style="font-size:16px;color:var(--text-muted)">{{ r.body }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" icon-right="arrow-right" on-click="{{ nav.speaking }}" hint-size="160px,48px">Book Dr. Paul</x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" variant="secondary" on-click="{{ requestMediaKit }}" hint-size="180px,48px">Request media kit</x-import>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--navy-900)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Badge" tone="gold" hint-size="52px,24px">2023</x-import>
+      <h2 style="color:var(--white);font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1);max-width:760px">White House Lifetime Achievement Award for community service</h2>
+    </div>
+  </section>
+  <section style="padding:var(--section-y-tight) 0">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.LogoStrip" title="Recognition &amp; affiliations" logos="{{ partners }}" hint-size="100%,90px"></x-import>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ SPEAKING ============ -->
+<sc-if value="{{ is.speaking }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Speaking" style="padding:clamp(56px,8vw,112px) 0 var(--space-16)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:clamp(40px,6vw,88px);align-items:end">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Speaking</x-import>
+        <h1 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l)">Book Dr. Paul for <em class="serif">your event.</em></h1>
+        <p style="font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--text-muted);max-width:560px">Messages that blend real-world leadership, faith, and practical strategy — for conferences, corporate offsites, universities, healthcare organizations and churches.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" icon-right="arrow-right" href="#booking" hint-size="200px,58px">Check availability</x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" variant="secondary" icon-left="play" on-click="{{ playReel }}" hint-size="180px,58px">Watch the reel</x-import>
+        </div>
+      </div>
+      <div onClick="{{ playReel }}" style="position:relative;border-radius:var(--radius-lg);overflow:hidden;cursor:pointer">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" src="assets/photos/blog-busy-to-purposeful.jpg" ratio="16/10" alt="Dr. Paul speaking at a roundtable" hint-size="100%,380px"></x-import>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+          <span style="width:76px;height:76px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy-900);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-3)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="play" size="{{ 28 }}" hint-size="28px,28px"></x-import></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Signature topics</x-import>
+        <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">Messages audiences take home.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px;margin-top:var(--space-12)">
+        <sc-for list="{{ topics }}" as="t" hint-placeholder-count="4">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.PillarCard" number="{{ t.n }}" title="{{ t.title }}" body="{{ t.body }}" hint-size="100%,200px"></x-import>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section id="booking" style="padding:var(--section-y) 0;scroll-margin-top:76px">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Booking request</x-import>
+        <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">Tell us about your event.</h2>
+        <p style="color:var(--text-muted)">Share a few details and our team will confirm availability, fee and logistics.</p>
+        <div style="display:flex;flex-direction:column;gap:20px;margin-top:8px">
+          <sc-for list="{{ bookingSteps }}" as="s" hint-placeholder-count="3">
+            <div style="display:flex;gap:16px">
+              <span style="width:32px;height:32px;flex:none;border-radius:50%;border:1.5px solid var(--navy-900);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--navy-900)">{{ s.n }}</span>
+              <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;color:var(--navy-900)">{{ s.title }}</span><span style="font-size:15px;color:var(--text-muted)">{{ s.body }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <form onSubmit="{{ submitBooking }}" noValidate="{{ true }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px;padding:clamp(24px,4vw,40px);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);background:var(--white);box-shadow:var(--shadow-2)">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="name" label="Full name" required="{{ true }}" error="{{ bookErr.name }}" hint-size="100%,78px"></x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="org" label="Organization" hint-size="100%,78px"></x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="email" type="email" label="Email" required="{{ true }}" error="{{ bookErr.email }}" hint-size="100%,78px"></x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="phone" type="tel" label="Phone" hint-size="100%,78px"></x-import>
+        <div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:14px;font-weight:600;color:var(--navy-900)">Format</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ formats }}" as="f" hint-placeholder-count="5">
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Tag" selected="{{ f.selected }}" on-click="{{ f.select }}" hint-size="100px,38px">{{ f.label }}</x-import>
+            </sc-for>
+          </div>
+        </div>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="date" type="date" label="Event date" hint="Approximate is fine." hint-size="100%,100px"></x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Select" name="size" label="Audience size" placeholder="Select" options="{{ audienceSizes }}" hint-size="100%,78px"></x-import>
+        <div style="grid-column:1 / -1">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Radio" name="mode" variant="card" direction="row" default-value="person" options="{{ modeOptions }}" hint-size="100%,80px"></x-import>
+        </div>
+        <div style="grid-column:1 / -1">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Textarea" name="msg" label="Audience &amp; goals" rows="{{ 4 }}" placeholder="Who will be in the room, and what should they leave with?" hint-size="100%,140px"></x-import>
+        </div>
+        <div style="grid-column:1 / -1">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" type="submit" size="lg" full-width="{{ true }}" icon-right="arrow-right" hint-size="100%,58px">Send booking request</x-import>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-narrow);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:var(--space-10)">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">FAQ</x-import>
+        <h2 style="font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)">Before you book</h2>
+      </div>
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Accordion" items="{{ speakingFaq }}" hint-size="100%,320px"></x-import>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ COACHING ============ -->
+<sc-if value="{{ is.coaching }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Coaching" style="padding:clamp(56px,8vw,112px) 0 var(--space-16)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:24px">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">1:1 coaching &amp; mentorship</x-import>
+      <h1 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l);max-width:960px">Move from potential to <em class="serif">purposeful action.</em></h1>
+      <p style="font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--text-muted);max-width:680px">Work directly with Dr. Paul to gain clarity on your calling, career, and next steps — with structure, accountability and confidentiality.</p>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">What we work on</x-import>
+        <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">Three areas, one outcome: a clear next step.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:32px;margin-top:var(--space-12)">
+        <sc-for list="{{ coachPillars }}" as="p" hint-placeholder-count="3">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.PillarCard" number="{{ p.n }}" icon="{{ p.icon }}" title="{{ p.title }}" body="{{ p.body }}" hint-size="100%,220px"></x-import>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Who it’s for</x-import>
+        <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">Students, young professionals and emerging leaders.</h2>
+        <p style="color:var(--text-muted)">Whether you’re choosing a path, navigating a transition, or stepping into leadership for the first time — in the U.S. or Nigeria — sessions are structured, practical and confidential.</p>
+        <div style="margin-top:16px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Quote" variant="inline" align="left" author="Dr. Paul Amajor" hint-size="100%,140px">The greatest barriers are rarely external.</x-import>
+        </div>
+      </div>
+      <sc-if value="{{ coachSent }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:40px;border-radius:var(--radius-card);background:var(--navy-50)">
+          <span style="color:var(--status-success)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="circle-check" size="{{ 32 }}" hint-size="32px,32px"></x-import></span>
+          <h3 style="font-size:var(--fs-h3)">Request received.</h3>
+          <p style="color:var(--text-muted)">Thank you. We’ll be in touch within two business days to schedule an introductory conversation.</p>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" variant="secondary" size="sm" on-click="{{ resetCoach }}" hint-size="140px,38px">Send another</x-import>
+        </div>
+      </sc-if>
+      <sc-if value="{{ coachOpen }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submitCoach }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:20px;padding:clamp(24px,4vw,40px);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);box-shadow:var(--shadow-2);background:var(--white)">
+          <h3 style="font-size:var(--fs-h3)">Request a coaching session</h3>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="name" label="Full name" required="{{ true }}" error="{{ coachErr.name }}" hint-size="100%,78px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="email" type="email" label="Email" required="{{ true }}" icon-left="mail" error="{{ coachErr.email }}" hint-size="100%,78px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Select" name="stage" label="Where are you today?" placeholder="Select one" options="{{ coachStages }}" hint-size="100%,78px"></x-import>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:14px;font-weight:600;color:var(--navy-900)">What would you like to focus on?</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{ focusTags }}" as="f" hint-placeholder-count="6">
+                <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Tag" size="sm" selected="{{ f.selected }}" on-click="{{ f.toggle }}" hint-size="120px,32px">{{ f.label }}</x-import>
+              </sc-for>
+            </div>
+          </div>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Radio" name="cmode" variant="card" direction="row" default-value="virtual" options="{{ coachModes }}" hint-size="100%,64px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Textarea" name="goals" label="Your goals" rows="{{ 3 }}" placeholder="What would make the next 90 days a success?" hint-size="100%,120px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" type="submit" size="lg" full-width="{{ true }}" icon-right="arrow-right" hint-size="100%,58px">Request a session</x-import>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ MEDIA ============ -->
+<sc-if value="{{ is.media }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Media" style="padding:clamp(56px,8vw,112px) 0 var(--space-12)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:24px">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Watch &amp; listen</x-import>
+      <h1 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l);max-width:960px">Keynotes, conversations and <em class="serif">sermons.</em></h1>
+      <p style="font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--text-muted);max-width:680px">Every talk, interview and message in one place — on leadership, health equity, faith and purpose.</p>
+    </div>
+  </section>
+  <section style="padding:0 0 var(--section-y)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Tabs" items="{{ mediaTabs }}" value="{{ mediaCat }}" on-change="{{ setMediaCat }}" hint-size="100%,52px"></x-import>
+      <sc-if value="{{ mediaFeatured }}" hint-placeholder-val="{{ true }}">
+        <div onClick="{{ mediaFeatured.play }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(28px,4vw,56px);align-items:center;margin-top:var(--space-12);cursor:pointer">
+          <div style="position:relative;border-radius:var(--radius-lg);overflow:hidden;grid-column:span 1">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" src="{{ mediaFeatured.image }}" ratio="16/9" placeholder="{{ mediaFeatured.placeholder }}" hint-size="100%,380px"></x-import>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+              <span style="width:84px;height:84px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy-900);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-3)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="play" size="{{ 30 }}" hint-size="30px,30px"></x-import></span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Badge" tone="tint" hint-size="90px,24px">Featured</x-import>
+            <span style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-700)">{{ mediaFeatured.category }}</span>
+            <h2 style="font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)">{{ mediaFeatured.title }}</h2>
+            <p style="color:var(--text-muted)">{{ mediaFeatured.summary }}</p>
+          </div>
+        </div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:40px 32px;margin-top:var(--space-16);padding-top:var(--space-12);border-top:1px solid var(--border-subtle)">
+        <sc-for list="{{ mediaRest }}" as="v" hint-placeholder-count="3">
+          <div onClick="{{ v.play }}" style="display:flex;flex-direction:column;gap:16px;cursor:pointer;min-width:0">
+            <div style="position:relative;border-radius:var(--radius-lg);overflow:hidden">
+              <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" src="{{ v.image }}" ratio="16/9" placeholder="{{ v.placeholder }}" hint-size="100%,200px"></x-import>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+                <span style="width:56px;height:56px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy-900);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-2)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="play" size="{{ 20 }}" hint-size="20px,20px"></x-import></span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-700)">{{ v.category }}</span>
+              <span style="font-size:20px;font-weight:700;line-height:1.3;color:var(--navy-900);letter-spacing:-0.01em">{{ v.title }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:20px;max-width:680px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Press &amp; podcasts</x-import>
+        <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">Interview Dr. Paul on your show or publication.</h2>
+        <p style="color:var(--text-muted)">Bio, headshots and talking points are available on request.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" icon-right="arrow-right" on-click="{{ requestMediaKit }}" hint-size="200px,58px">Request media kit</x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" variant="secondary" icon-left="youtube" href="#" hint-size="200px,58px">YouTube channel</x-import>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ FOUNDATION ============ -->
+<sc-if value="{{ is.foundation }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Foundation" style="padding:clamp(48px,7vw,96px) 0 var(--space-16)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(40px,6vw,88px);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:28px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Ignite Minds Foundation</x-import>
+          <h1 style="font-size:var(--fs-display-xl);line-height:var(--lh-display-xl);letter-spacing:var(--ls-display-xl)">Igniting minds. <em class="serif" style="color:var(--gold-600)">Empowering the next generation.</em></h1>
+          <p style="font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--text-muted);max-width:520px">Empowering Nigerian youth through education, opportunity, and socio-economic development.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" variant="accent" icon-right="arrow-right" on-click="{{ openDonate }}" hint-size="160px,58px">Donate</x-import>
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" variant="secondary" on-click="{{ partnerWithUs }}" hint-size="180px,58px">Partner with us</x-import>
+          </div>
+        </div>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" src="assets/photos/foundation-classroom.jpg" ratio="4/5" alt="A classroom of students engaged in a lesson" hint-size="100%,560px"></x-import>
+      </div>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:clamp(40px,6vw,96px)">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Who we are</x-import>
+          <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">From aspiration to <em class="serif">achievement.</em></h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;font-size:var(--fs-body-l);line-height:var(--lh-body-l)">
+          <p>Ignite Minds Foundation is a Nigerian nonprofit committed to empowering young people through education, socio-economic development, and professional growth.</p>
+          <p style="color:var(--text-muted)">Founded by Dr. Paul Amajor, the foundation equips young Nigerians with the knowledge, skills, and opportunities to thrive — through strategic partnerships, mentorship programs, scholarships, and community initiatives.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-top:var(--space-16)">
+        <div style="background:var(--white);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:36px;display:flex;flex-direction:column;gap:14px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Our mission</x-import>
+          <h3 style="font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)">Empower potential.</h3>
+          <p style="color:var(--text-muted)">To catalyse positive transformation in the lives of Nigerian youth through targeted empowerment and education initiatives.</p>
+        </div>
+        <div style="background:var(--white);border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:36px;display:flex;flex-direction:column;gap:14px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Our vision</x-import>
+          <h3 style="font-size:var(--fs-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)">Bridge the opportunity gap.</h3>
+          <p style="color:var(--text-muted)">To bridge the gap between aspirations and opportunities, enabling young people to become active contributors to their communities and the nation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:flex;flex-direction:column;gap:20px;max-width:760px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Our approach to change</x-import>
+        <h2 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">A spark. A pathway. <em class="serif">A ripple of change.</em></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:32px;margin-top:var(--space-12)">
+        <sc-for list="{{ foundationPillars }}" as="p" hint-placeholder-count="4">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.PillarCard" number="{{ p.n }}" title="{{ p.title }}" body="{{ p.body }}" hint-size="100%,200px"></x-import>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Quote" author="Dr. Paul Amajor" role="Founder" hint-size="100%,240px">When young people are empowered with education and opportunity, they become the architects of a better future.</x-import>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0">
+    <div style="max-width:760px;margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Get involved</x-import>
+      <h2 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l)">Join us in igniting the future.</h2>
+      <p style="font-size:var(--fs-body-l);color:var(--text-muted)">The future of Nigeria depends on the opportunities available to its young people. Meaningful change requires collaboration.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" variant="accent" icon-right="arrow-right" on-click="{{ openDonate }}" hint-size="160px,58px">Donate</x-import>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" size="lg" variant="secondary" on-click="{{ partnerWithUs }}" hint-size="180px,58px">Partner with us</x-import>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ INSIGHTS ============ -->
+<sc-if value="{{ is.insights }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Insights" style="padding:clamp(56px,8vw,112px) 0 var(--space-12)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:24px">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Insights &amp; perspectives</x-import>
+      <h1 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l);max-width:960px">Strategic thinking for <em class="serif">purpose-driven</em> living.</h1>
+    </div>
+  </section>
+  <section style="padding:0 0 var(--section-y)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="flex:1 1 400px;min-width:0">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Tabs" items="{{ insightTabs }}" value="{{ insightCat }}" on-change="{{ setInsightCat }}" hint-size="100%,52px"></x-import>
+        </div>
+        <div style="width:min(280px,100%)">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" icon-left="search" placeholder="Search insights" value="{{ q }}" on-change="{{ setQ }}" aria-label="Search insights" hint-size="100%,50px"></x-import>
+        </div>
+      </div>
+      <sc-if value="{{ noInsights }}" hint-placeholder-val="{{ false }}">
+        <p style="margin-top:48px;color:var(--text-muted)">No insights match your search.</p>
+      </sc-if>
+      <sc-if value="{{ insightFeatured }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:var(--space-12)">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.ArticleCard" layout="horizontal" image="{{ insightFeatured.image }}" category="{{ insightFeatured.category }}" title="{{ insightFeatured.title }}" excerpt="{{ insightFeatured.excerpt }}" date="{{ insightFeatured.date }}" read-time="{{ insightFeatured.readTime }}" on-click="{{ insightFeatured.open }}" hint-size="100%,360px"></x-import>
+        </div>
+      </sc-if>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;margin-top:var(--space-16)">
+        <sc-for list="{{ insightRest }}" as="a" hint-placeholder-count="3">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.ArticleCard" image="{{ a.image }}" category="{{ a.category }}" title="{{ a.title }}" excerpt="{{ a.excerpt }}" date="{{ a.date }}" read-time="{{ a.readTime }}" on-click="{{ a.open }}" hint-size="100%,460px"></x-import>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ ARTICLE ============ -->
+<sc-if value="{{ is.article }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Article" style="padding:clamp(48px,7vw,96px) 0 var(--space-12)">
+    <div style="max-width:var(--container-narrow);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:24px">
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" variant="ghost" size="sm" icon-left="arrow-left" on-click="{{ nav.insights }}" style="{{ ghostBack }}" hint-size="130px,38px">All insights</x-import>
+      <div style="display:flex;gap:12px;align-items:center;font-size:14px;color:var(--text-muted)">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Badge" tone="tint" hint-size="80px,24px">{{ article.category }}</x-import>
+        <span>{{ article.date }} · {{ article.readTime }}</span>
+      </div>
+      <h1 style="font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)">{{ article.title }}</h1>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid var(--border-subtle)">
+        <span style="font-size:15px;font-weight:600;color:var(--navy-900)">By Dr. Paul Amajor</span>
+        <div style="display:flex;gap:4px">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.IconButton" icon="linkedin" label="Share on LinkedIn" size="sm" on-click="{{ share }}" hint-size="38px,38px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.IconButton" icon="facebook" label="Share on Facebook" size="sm" on-click="{{ share }}" hint-size="38px,38px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.IconButton" icon="mail" label="Share by email" size="sm" on-click="{{ share }}" hint-size="38px,38px"></x-import>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div style="max-width:1040px;margin:0 auto;padding:0 var(--gutter)">
+    <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Photo" src="{{ article.image }}" ratio="16/9" placeholder="Article image" hint-size="100%,520px"></x-import>
+  </div>
+  <section style="padding:var(--space-16) 0 var(--section-y)">
+    <div style="max-width:var(--container-narrow);margin:0 auto;padding:0 var(--gutter);display:flex;flex-direction:column;gap:24px;font-size:var(--fs-body-l);line-height:1.75">
+      <p style="font-size:var(--fs-lead);color:var(--navy-900)">{{ article.excerpt }}</p>
+      <p style="color:var(--text-muted);font-style:italic;font-size:15px">[Full article body — imported from the existing blog.]</p>
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Quote" variant="inline" align="left" hint-size="100%,120px">Clarity doesn’t always come instantly — but it always comes to those who keep walking.</x-import>
+    </div>
+  </section>
+  <section style="padding:var(--section-y) 0;background:var(--paper)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter)">
+      <h2 style="font-size:var(--fs-h2);margin-bottom:var(--space-10)">Keep reading</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px">
+        <sc-for list="{{ moreArticles }}" as="a" hint-placeholder-count="2">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.ArticleCard" layout="horizontal" image="{{ a.image }}" category="{{ a.category }}" title="{{ a.title }}" excerpt="{{ a.excerpt }}" date="{{ a.date }}" read-time="{{ a.readTime }}" on-click="{{ a.open }}" hint-size="100%,240px"></x-import>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ CONTACT ============ -->
+<sc-if value="{{ is.contact }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Contact" style="padding:clamp(56px,8vw,112px) 0 var(--section-y)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:clamp(40px,6vw,96px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Contact</x-import>
+        <h1 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l)">I would love to <em class="serif">hear from you.</em></h1>
+        <p style="font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--text-muted);max-width:520px">Have an event, vision, or question? Choose a topic so your message reaches the right person.</p>
+        <div style="display:flex;flex-direction:column;margin-top:16px;border-top:1px solid var(--border-subtle)">
+          <sc-for list="{{ contactLines }}" as="c" hint-placeholder-count="3">
+            <div style="display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--border-subtle)">
+              <span style="width:44px;height:44px;flex:none;border-radius:999px;background:var(--gold-50);color:var(--gold-700);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="{{ c.icon }}" size="{{ 20 }}" hint-size="20px,20px"></x-import></span>
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <span style="font-size:13px;color:var(--text-muted)">{{ c.label }}</span>
+                <a href="{{ c.href }}" style="font-weight:600;font-size:16px;overflow-wrap:anywhere">{{ c.value }}</a>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:40px;border-radius:var(--radius-card);background:var(--navy-50)">
+          <span style="color:var(--status-success)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="circle-check" size="{{ 32 }}" hint-size="32px,32px"></x-import></span>
+          <h3 style="font-size:var(--fs-h3)">Message sent.</h3>
+          <p style="color:var(--text-muted)">{{ contactSentBody }}</p>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" variant="secondary" size="sm" on-click="{{ resetContact }}" hint-size="140px,38px">Send another</x-import>
+        </div>
+      </sc-if>
+      <sc-if value="{{ contactOpen }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ submitContact }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:20px;padding:clamp(24px,4vw,40px);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);box-shadow:var(--shadow-2);background:var(--white)">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:14px;font-weight:600;color:var(--navy-900)">What is this about?</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{ enquiryTags }}" as="t" hint-placeholder-count="5">
+                <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Tag" size="sm" selected="{{ t.selected }}" on-click="{{ t.select }}" hint-size="100px,32px">{{ t.label }}</x-import>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:20px">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="name" label="Full name" required="{{ true }}" error="{{ contactErr.name }}" hint-size="100%,78px"></x-import>
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="email" type="email" label="Email" required="{{ true }}" error="{{ contactErr.email }}" hint-size="100%,78px"></x-import>
+          </div>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="org" label="Organization (optional)" hint-size="100%,78px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Textarea" name="msg" label="Message" required="{{ true }}" rows="{{ 5 }}" error="{{ contactErr.msg }}" placeholder="{{ contactPlaceholder }}" hint-size="100%,160px"></x-import>
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" type="submit" size="lg" full-width="{{ true }}" icon-right="arrow-right" hint-size="100%,58px">Send message</x-import>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+</sc-if>
+
+<!-- ============ NEWSLETTER (all pages except contact) ============ -->
+<sc-if value="{{ showNewsletter }}" hint-placeholder-val="{{ true }}">
+  <section style="padding:var(--section-y) 0;background:var(--paper);border-top:1px solid var(--border-subtle)">
+    <div style="max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:clamp(32px,5vw,80px);align-items:end">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Eyebrow" hint-size="auto,16px">Insights by email</x-import>
+        <h2 style="font-size:var(--fs-display-l);line-height:var(--lh-display-l);letter-spacing:var(--ls-display-l)">Lead with <em class="serif">clarity.</em></h2>
+        <p style="color:var(--text-muted);max-width:520px">New essays, talks and event dates from Dr. Paul — no more than twice a month.</p>
+      </div>
+      <form onSubmit="{{ subscribe }}" noValidate="{{ true }}" style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1 1 260px;min-width:0">
+          <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" name="email" type="email" placeholder="Your email address" icon-left="mail" aria-label="Email address" error="{{ newsErr }}" hint-size="100%,50px"></x-import>
+        </div>
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" type="submit" icon-right="arrow-right" style="{{ tallBtn }}" hint-size="140px,50px">Subscribe</x-import>
+      </form>
+    </div>
+  </section>
+</sc-if>
+
+</main>
+
+<x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.SiteFooter" logo-src="assets/logo-white.png" on-navigate="{{ go }}" email="info.pcamajor@gmail.com" tagline="Healthcare leader, philanthropist, executive strategist and faith-driven speaker — empowering emerging leaders to break limitations and rise into purpose." columns="{{ footerColumns }}" socials="{{ socials }}" hint-size="100%,420px"></x-import>
+
+</div>
+
+<!-- Video player -->
+<x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Dialog" open="{{ playerOpen }}" on-close="{{ closePlayer }}" title="{{ playing.title }}" description="{{ playing.category }}" width="{{ 960 }}" hint-size="0px,0px">
+  <div style="border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;background:var(--navy-950);position:relative">
+    <sc-if value="{{ playerEmbed }}" hint-placeholder-val="{{ false }}">
+      <iframe src="{{ playerEmbed }}" title="Video player" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+    </sc-if>
+    <sc-if value="{{ playerFile }}" hint-placeholder-val="{{ false }}">
+      <video src="{{ playerFile }}" controls="{{ true }}" autoPlay="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>
+    </sc-if>
+    <sc-if value="{{ playerEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--navy-200);text-align:center;padding:24px">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="youtube" size="{{ 36 }}" hint-size="36px,36px"></x-import>
+        <span style="font-size:15px;max-width:360px">Video link pending — add the YouTube ID or MP4 for this talk and it will play here.</span>
+      </div>
+    </sc-if>
+  </div>
+</x-import>
+
+<!-- Donate -->
+<x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Dialog" open="{{ donateOpen }}" on-close="{{ closeDonate }}" title="{{ donateTitle }}" description="{{ donateDesc }}" width="{{ 560 }}" hint-size="0px,0px">
+  <sc-if value="{{ donateForm }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:14px;font-weight:600;color:var(--navy-900)">Frequency</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ donateFreqs }}" as="f" hint-placeholder-count="2">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Tag" selected="{{ f.selected }}" on-click="{{ f.select }}" hint-size="100px,38px">{{ f.label }}</x-import>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:14px;font-weight:600;color:var(--navy-900)">Amount (USD)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ donateAmounts }}" as="a" hint-placeholder-count="5">
+            <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Tag" selected="{{ a.selected }}" on-click="{{ a.select }}" hint-size="70px,38px">{{ a.label }}</x-import>
+          </sc-for>
+        </div>
+      </div>
+      <sc-if value="{{ donateCustom }}" hint-placeholder-val="{{ false }}">
+        <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Input" type="number" label="Custom amount" placeholder="e.g. 75" value="{{ donateOther }}" on-change="{{ setDonateOther }}" hint-size="100%,78px"></x-import>
+      </sc-if>
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" variant="accent" size="lg" full-width="{{ true }}" icon-right="arrow-right" on-click="{{ confirmDonate }}" hint-size="100%,58px">{{ donateCta }}</x-import>
+      <span style="font-size:13px;color:var(--text-muted)">You’ll be taken to a secure checkout. Prefer bank transfer or ₦? Email info@ignitemindsfoundation.org.</span>
+    </div>
+  </sc-if>
+  <sc-if value="{{ donateDone }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+      <span style="color:var(--status-success)"><x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Icon" name="heart-handshake" size="{{ 36 }}" hint-size="36px,36px"></x-import></span>
+      <p style="color:var(--text-muted)">A receipt is on its way to your inbox. Thank you for investing in the next generation of Nigerian leaders.</p>
+      <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" on-click="{{ closeDonate }}" hint-size="100px,48px">Done</x-import>
+    </div>
+  </sc-if>
+</x-import>
+
+<!-- Booking confirmation -->
+<x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Dialog" open="{{ bookSent }}" on-close="{{ closeBook }}" title="Thank you — request received." description="{{ bookSentDesc }}" hint-size="0px,0px">
+  <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Button" on-click="{{ closeBook }}" hint-size="100px,48px">Done</x-import>
+</x-import>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;right:24px;bottom:24px;z-index:100;max-width:min(420px,calc(100vw - 48px))">
+    <x-import component-from-global-scope="DrPaulAmajorDesignSystem_711dea.Toast" title="{{ toast.title }}" message="{{ toast.message }}" tone="success" on-close="{{ closeToast }}" hint-size="360px,80px"></x-import>
+  </div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;navStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;split&quot;,&quot;inline&quot;],&quot;default&quot;:&quot;split&quot;,&quot;tsType&quot;:&quot;'split' | 'inline'&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;heroStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;fullbleed&quot;,&quot;contained&quot;],&quot;default&quot;:&quot;fullbleed&quot;,&quot;tsType&quot;:&quot;'fullbleed' | 'contained'&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;heroVideoSrc&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;reelYouTubeId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;showNewsletter&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+const A = 'assets/';
+const ARTICLES = [
+  { id: 'busy', category: 'Leadership', title: 'Three mindset shifts to move from busy to purposeful', excerpt: 'Being busy is not the same as being effective. These three mindset shifts will help you move from reactionary living to intentional, purpose-driven leadership.', date: 'Dec 2025', readTime: '5 min read', image: A + 'photos/blog-busy-to-purposeful.jpg' },
+  { id: 'transition', category: 'Purpose', title: 'Finding clarity in seasons of transition', excerpt: 'Transitions can feel like standing between two doors — one closing, the other not yet open. Clarity doesn’t always come instantly, but there is a wise way to walk through it.', date: 'Nov 2025', readTime: '6 min read' },
+  { id: 'faith', category: 'Faith', title: 'Bringing your faith into the workplace without compromise', excerpt: 'You don’t have to choose between being effective at work and faithful to your convictions. The real challenge is learning how to integrate both.', date: 'Oct 2025', readTime: '4 min read' },
+  { id: 'beliefs', category: 'Leadership', title: 'Breaking limiting beliefs as a young leader', excerpt: 'In my work with young adults and emerging leaders, I’ve learned that the greatest barriers are rarely external. They are the quiet, constant thoughts we never question.', date: 'Sep 2025', readTime: '5 min read', image: A + 'photos/foundation-classroom.jpg' },
+];
+const VIDEOS = [
+  { id: 'reel', title: 'Showreel: on stage, in the boardroom, in the classroom', category: 'Keynotes', image: A + 'photos/blog-busy-to-purposeful.jpg', summary: 'Highlights from Dr. Paul’s keynotes, panels and leadership roundtables.' },
+  { id: 'limits', title: 'Breaking limitations as an emerging leader', category: 'Keynotes', placeholder: 'Keynote still', summary: 'On the quiet beliefs that keep capable people small — and how to replace them.' },
+  { id: 'ignite', title: 'Inside an Ignite Minds classroom', category: 'Foundation', image: A + 'photos/foundation-classroom.jpg', summary: 'How the foundation equips young Nigerians with knowledge, mentorship and opportunity.' },
+  { id: 'busy', title: 'From busy to purposeful', category: 'Interviews', placeholder: 'Interview still', summary: 'A conversation on intentional, purpose-driven leadership.' },
+  { id: 'faith', title: 'Faith at work, without compromise', category: 'Ministry', placeholder: 'Sermon still', summary: 'Integrating conviction and excellence in professional life.' },
+  { id: 'equity', title: 'Leading for health equity', category: 'Panels', placeholder: 'Panel still', summary: 'Executive strategy for healthcare organizations that serve every community.' },
+  { id: 'clarity', title: 'Finding clarity in seasons of transition', category: 'Ministry', placeholder: 'Sermon still', summary: 'Walking wisely between one door closing and the next opening.' },
+];
+const PAGES = ['home', 'about', 'speaking', 'coaching', 'media', 'foundation', 'insights', 'article', 'contact'];
+const ENQUIRIES = ['Speaking', 'Coaching', 'Foundation', 'Media', 'Other'];
+
+class Component extends DCLogic {
+  state = { page: 'home', articleId: 'busy', playing: null, heroPaused: false, mediaCat: 'all', insightCat: 'all', q: '',
+    bookFormat: 'Keynote', bookErr: {}, bookSent: false, coachFocus: ['Clarity on my calling'], coachErr: {}, coachSent: false,
+    enquiry: 'Speaking', contactErr: {}, contactSent: false, donateOpen: false, donateFreq: 'One-time', donateAmt: '$100', donateOther: '', donateDone: false,
+    newsErr: undefined, toast: null };
+
+  heroEl = null;
+  heroVideoRef = el => { this.heroEl = el; if (el) { el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute('playsinline', ''); if (!this.state.heroPaused) el.play().catch(() => {}); } };
+
+  go = (id, extra) => {
+    const page = PAGES.includes(id) ? id : 'home';
+    this.setState({ page, menuOpen: false, ...(extra || {}) });
+    window.scrollTo({ top: 0 });
+  };
+  nav = Object.fromEntries(PAGES.map(p => [p, e => { if (e && e.preventDefault) e.preventDefault(); this.go(p); }]));
+  play = v => this.setState({ playing: v });
+  showToast = (title, message) => { this.setState({ toast: { title, message } }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 4200); };
+  valid = (f, extra) => { const n = {}; if (!f.get('name')) n.name = 'Please add your name.'; if (!/^\S+@\S+\.\S+$/.test(f.get('email') || '')) n.email = 'Please enter a valid email.'; return Object.assign(n, extra || {}); };
+
+  onWin = () => {
+    const scrolled = window.scrollY > window.innerHeight * 0.75;
+    const scrolledTop = window.scrollY > 24;
+    const wide = window.innerWidth >= 980;
+    if (scrolled !== this.state.scrolled || wide !== this.state.wide || scrolledTop !== this.state.scrolledTop) this.setState({ scrolled, wide, scrolledTop });
+  };
+  onKey = e => { if (e.key === 'Escape' && (this.state.dropOpen || this.state.menuOpen)) this.setState({ dropOpen: false, menuOpen: false }); };
+  componentDidMount() { this.onWin(); window.addEventListener('scroll', this.onWin, { passive: true }); window.addEventListener('resize', this.onWin); window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { clearTimeout(this.tt); window.removeEventListener('scroll', this.onWin); window.removeEventListener('resize', this.onWin); window.removeEventListener('keydown', this.onKey); }
+
+  renderVals() {
+    const s = this.state, p = this.props;
+    const heroVideoSrc = p.heroVideoSrc || 'https://assets.mixkit.co/videos/23138/23138-720.mp4';
+    const ytFor = v => v.id === 'reel' ? (p.reelYouTubeId || '') : (v.youtubeId || '');
+    const vid = v => ({ ...v, play: () => this.play(v) });
+    const art = a => ({ ...a, open: e => { if (e && e.preventDefault) e.preventDefault(); this.go('article', { articleId: a.id }); } });
+
+    const cats = ['Keynotes', 'Interviews', 'Panels', 'Ministry', 'Foundation'];
+    const mediaList = VIDEOS.filter(v => s.mediaCat === 'all' || v.category === s.mediaCat).map(vid);
+    const icats = ['Leadership', 'Purpose', 'Faith'];
+    const ilist = ARTICLES.filter(a => (s.insightCat === 'all' || a.category === s.insightCat) && a.title.toLowerCase().includes(s.q.toLowerCase())).map(art);
+    const article = ARTICLES.find(a => a.id === s.articleId) || ARTICLES[0];
+
+    const pl = s.playing;
+    const yt = pl ? ytFor(pl) : '';
+    const file = pl && pl.id === 'reel' && !yt ? heroVideoSrc : '';
+    const amt = s.donateAmt === 'Other' ? (s.donateOther ? '$' + s.donateOther : '') : s.donateAmt;
+
+    return {
+      page: s.page,
+      is: Object.fromEntries(PAGES.map(x => [x, s.page === x])),
+      go: this.go, nav: this.nav,
+      navLinks: [{ label: 'About', id: 'about' }, { label: 'Speaking', id: 'speaking' }, { label: 'Coaching', id: 'coaching' }, { label: 'Media', id: 'media' }, { label: 'Foundation', id: 'foundation' }, { label: 'Insights', id: 'insights' }, { label: 'Contact', id: 'contact' }],
+      headerCta: { label: 'Book Dr. Paul', id: 'speaking' },
+
+      heroContained: p.heroStyle === 'contained',
+      heroFull: (p.heroStyle ?? 'fullbleed') === 'fullbleed',
+      heroVideoLabel: p.heroVideoSrc ? 'Showreel' : 'Placeholder footage',
+      heroToggleText: s.heroPaused ? 'Play' : 'Pause',
+      headerInFlow: !(s.page === 'home' && (p.heroStyle ?? 'fullbleed') === 'fullbleed'),
+      headerOverlay: s.page === 'home' && (p.heroStyle ?? 'fullbleed') === 'fullbleed' && p.navStyle === 'inline',
+      splitNav: s.page === 'home' && (p.heroStyle ?? 'fullbleed') === 'fullbleed' && (p.navStyle ?? 'split') === 'split',
+      inlineNav: p.navStyle === 'inline',
+      splitBarStyle: { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 60, background: s.scrolledTop ? 'rgba(7,22,41,.94)' : 'transparent', backdropFilter: s.scrolledTop ? 'blur(14px)' : 'none', WebkitBackdropFilter: s.scrolledTop ? 'blur(14px)' : 'none', borderBottom: '1px solid ' + (s.scrolledTop ? 'rgba(255,255,255,.08)' : 'transparent'), transition: 'background 220ms cubic-bezier(.2,.7,.2,1), border-color 220ms' },
+      splitLeft: [{ label: 'Speaking', id: 'speaking' }, { label: 'Watch & listen', id: 'media' }].map(l => ({ ...l, go: e => { e && e.preventDefault && e.preventDefault(); this.go(l.id, { dropOpen: false }); } })),
+      splitMore: [
+        { label: 'About', id: 'about', desc: 'Story, credentials and recognition' },
+        { label: 'Coaching', id: 'coaching', desc: '1:1 coaching and mentorship' },
+        { label: 'Ignite Minds Foundation', id: 'foundation', desc: 'Donate or partner with us' },
+        { label: 'Insights', id: 'insights', desc: 'Essays on leadership, faith and purpose' },
+        { label: 'Contact', id: 'contact', desc: 'Media, partnerships and questions' },
+      ].map(l => ({ ...l, go: e => { e && e.preventDefault && e.preventDefault(); this.go(l.id, { dropOpen: false }); } })),
+      dropOpen: !!s.dropOpen, toggleDrop: () => this.setState(st => ({ dropOpen: !st.dropOpen })), closeDrop: () => this.setState({ dropOpen: false }),
+      dropIcon: s.dropOpen ? 'x' : 'menu', dropLabel: s.dropOpen ? 'Close menu' : 'Open menu',
+      headerWrapStyle: { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 60, transform: s.scrolled ? 'translateY(0)' : 'translateY(-100%)', transition: 'transform 420ms cubic-bezier(.2,.7,.2,1)', pointerEvents: s.scrolled ? 'auto' : 'none' },
+      wide: s.wide !== false, narrowNav: s.wide === false,
+      heroLinks: ['about', 'speaking', 'coaching', 'media', 'foundation', 'insights', 'contact'].map(id => ({ label: id === 'media' ? 'Media' : id[0].toUpperCase() + id.slice(1), go: e => { if (e && e.preventDefault) e.preventDefault(); this.go(id, { menuOpen: false }); } })),
+      menuOpen: !!s.menuOpen, openMenu: () => this.setState({ menuOpen: true }), closeMenu: () => this.setState({ menuOpen: false }),
+      heroVideoSrc, hasHeroVideo: !!heroVideoSrc, noHeroVideo: !heroVideoSrc,
+      heroVideoRef: this.heroVideoRef,
+      heroToggleIcon: s.heroPaused ? 'play' : 'minus',
+      heroToggleLabel: s.heroPaused ? 'Play background video' : 'Pause background video',
+      toggleHero: () => { const el = this.heroEl; const paused = !s.heroPaused; if (el) { paused ? el.pause() : el.play().catch(() => {}); } this.setState({ heroPaused: paused }); },
+      playReel: () => this.play(VIDEOS[0]),
+
+      partners: [
+        { src: A + 'partners/fache.png', alt: 'American College of Healthcare Executives', height: 46 },
+        { src: A + 'partners/partner-images-1.png', alt: '100 Black Men, Inc.', height: 58 },
+        { alt: 'Rutgers Business School Executive Education' },
+        { src: A + 'partners/partner-group-152.png', alt: 'Delphi Education Hub', height: 24 },
+        { alt: 'The Brydge Foundation' },
+      ],
+      credentials: [
+        { title: 'MD, FACHE', body: 'Physician and Fellow, American College of Healthcare Executives' },
+        { title: '2023 White House', body: 'Lifetime Achievement Award for community service' },
+        { title: 'Founder', body: 'Ignite Minds Foundation, Nigeria' },
+        { title: 'Minister & mentor', body: 'Youth minister and coach to emerging leaders' },
+      ],
+      homeFeatured: vid(VIDEOS[0]),
+      homeVideos: VIDEOS.slice(1, 4).map(vid),
+      homeArticles: ARTICLES.slice(0, 3).map(art),
+
+      roles: [
+        { n: '01', title: 'Healthcare leadership', body: 'Physician and Fellow of the American College of Healthcare Executives, advising on strategy and health equity.' },
+        { n: '02', title: 'Mentorship & coaching', body: 'Coaching young adults and emerging leaders across the United States and Nigeria to clarify direction and act with confidence.' },
+        { n: '03', title: 'Faith & ministry', body: 'Youth minister and faith-centered teacher, helping people integrate conviction with excellence at work.' },
+        { n: '04', title: 'Philanthropy', body: 'Founder of Ignite Minds Foundation, investing in the education and socio-economic growth of Nigerian youth.' },
+      ],
+      requestMediaKit: () => this.go('contact', { enquiry: 'Media', contactSent: false }),
+
+      topics: [
+        { n: '01', title: 'Breaking limitations', body: 'Confronting the quiet, constant beliefs that keep emerging leaders small.' },
+        { n: '02', title: 'From busy to purposeful', body: 'Mindset shifts for intentional, purpose-driven leadership.' },
+        { n: '03', title: 'Faith at work, without compromise', body: 'Integrating conviction and excellence in professional life.' },
+        { n: '04', title: 'Leading for health equity', body: 'Executive strategy for healthcare organizations that serve every community.' },
+      ],
+      bookingSteps: [{ n: 1, title: 'Submit your request', body: 'Takes about two minutes.' }, { n: 2, title: 'Discovery call', body: 'We align on audience, goals and message.' }, { n: 3, title: 'Confirmation', body: 'Agreement, travel and tech details.' }],
+      formats: ['Keynote', 'Workshop', 'Panel / fireside', 'Church / ministry', 'Commencement'].map(label => ({ label, selected: s.bookFormat === label, select: () => this.setState({ bookFormat: label }) })),
+      audienceSizes: ['Under 50', '50–200', '200–1,000', '1,000+'],
+      modeOptions: [{ value: 'person', label: 'In person', description: 'U.S., Nigeria or international' }, { value: 'virtual', label: 'Virtual', description: 'Zoom, Teams, livestream' }],
+      bookErr: s.bookErr, bookSent: s.bookSent,
+      bookSentDesc: `We’ve logged your ${s.bookFormat.toLowerCase()} request. Our team will reply within two business days to schedule a discovery call.`,
+      submitBooking: e => { e.preventDefault(); const err = this.valid(new FormData(e.target)); this.setState({ bookErr: err }); if (!Object.keys(err).length) { this.setState({ bookSent: true }); e.target.reset(); } },
+      closeBook: () => this.setState({ bookSent: false }),
+      speakingFaq: [
+        { question: 'Does Dr. Paul travel for events?', answer: 'Yes — across the United States, Nigeria and internationally. Virtual keynotes and workshops are also available.' },
+        { question: 'How far in advance should we book?', answer: 'We recommend 8–12 weeks for in-person events; shorter timelines are sometimes possible for virtual sessions.' },
+        { question: 'Can the message be tailored to our audience?', answer: 'Every engagement begins with a discovery call so the message fits your audience, theme and goals.' },
+        { question: 'Do you speak at faith-based events?', answer: 'Yes. Dr. Paul regularly ministers at churches, youth conferences and faith-centered gatherings.' },
+      ],
+
+      coachPillars: [
+        { n: '01', icon: 'sparkles', title: 'Clarity', body: 'Defining your calling, values and direction — in career, leadership and faith.' },
+        { n: '02', icon: 'arrow-up-right', title: 'Courage', body: 'Naming the fears and limiting beliefs that hold you back, and replacing them with conviction.' },
+        { n: '03', icon: 'check', title: 'Discipline', body: 'Building the habits, systems and accountability that turn plans into progress.' },
+      ],
+      coachStages: ['Student', 'Early career', 'Mid-career professional', 'Executive / founder', 'Ministry leader'],
+      focusTags: ['Clarity on my calling', 'Career direction', 'Leadership', 'Overcoming fear', 'Faith & work', 'Habits & discipline'].map(label => ({ label, selected: s.coachFocus.includes(label), toggle: () => this.setState(st => ({ coachFocus: st.coachFocus.includes(label) ? st.coachFocus.filter(x => x !== label) : [...st.coachFocus, label] })) })),
+      coachModes: [{ value: 'virtual', label: 'Virtual' }, { value: 'person', label: 'In person' }],
+      coachErr: s.coachErr, coachSent: s.coachSent, coachOpen: !s.coachSent,
+      submitCoach: e => { e.preventDefault(); const err = this.valid(new FormData(e.target)); this.setState({ coachErr: err }); if (!Object.keys(err).length) this.setState({ coachSent: true }); },
+      resetCoach: () => this.setState({ coachSent: false, coachErr: {} }),
+
+      mediaTabs: [{ id: 'all', label: 'All', count: VIDEOS.length }, ...cats.map(c => ({ id: c, label: c, count: VIDEOS.filter(v => v.category === c).length }))],
+      mediaCat: s.mediaCat, setMediaCat: id => this.setState({ mediaCat: id }),
+      mediaFeatured: mediaList[0] || null, mediaRest: mediaList.slice(1),
+
+      foundationPillars: [
+        { n: '01', title: 'Support & resources', body: 'Education programs, mentorship, partnerships.' },
+        { n: '02', title: 'Youth development', body: 'Workshops, scholarships, and training programs.' },
+        { n: '03', title: 'Empowered youth', body: 'Improved skills, leadership, and opportunities.' },
+        { n: '04', title: 'Community transformation', body: 'Stronger communities and national development.' },
+      ],
+      partnerWithUs: () => this.go('contact', { enquiry: 'Foundation', contactSent: false }),
+      openDonate: () => this.setState({ donateOpen: true, donateDone: false }),
+      closeDonate: () => this.setState({ donateOpen: false }),
+      donateOpen: s.donateOpen, donateForm: !s.donateDone, donateDone: s.donateDone,
+      donateTitle: s.donateDone ? 'Thank you for your gift.' : 'Support Ignite Minds Foundation',
+      donateDesc: s.donateDone ? `Your ${s.donateFreq === 'Monthly' ? 'monthly ' : ''}gift of ${amt} will help a young person take their next step.` : 'Your gift funds scholarships, mentorship and learning resources for Nigerian youth.',
+      donateFreqs: ['One-time', 'Monthly'].map(label => ({ label, selected: s.donateFreq === label, select: () => this.setState({ donateFreq: label }) })),
+      donateAmounts: ['$25', '$50', '$100', '$250', 'Other'].map(label => ({ label, selected: s.donateAmt === label, select: () => this.setState({ donateAmt: label }) })),
+      donateCustom: s.donateAmt === 'Other', donateOther: s.donateOther, setDonateOther: e => this.setState({ donateOther: e.target.value.replace(/[^0-9]/g, '') }),
+      donateCta: amt ? `Give ${amt}${s.donateFreq === 'Monthly' ? ' monthly' : ''}` : 'Enter an amount',
+      confirmDonate: () => { if (amt) this.setState({ donateDone: true }); },
+
+      insightTabs: [{ id: 'all', label: 'All', count: ARTICLES.length }, ...icats.map(c => ({ id: c, label: c, count: ARTICLES.filter(a => a.category === c).length }))],
+      insightCat: s.insightCat, setInsightCat: id => this.setState({ insightCat: id }),
+      q: s.q, setQ: e => this.setState({ q: e.target.value }),
+      insightFeatured: ilist[0] || null, insightRest: ilist.slice(1), noInsights: !ilist.length,
+
+      article, moreArticles: ARTICLES.filter(a => a.id !== article.id).slice(0, 2).map(art),
+      ghostBack: { paddingLeft: 0, alignSelf: 'flex-start' },
+      share: () => this.showToast('Link copied', 'Share link copied to your clipboard.'),
+
+      contactLines: [
+        { icon: 'mail', label: 'General & speaking', value: 'info.pcamajor@gmail.com', href: 'mailto:info.pcamajor@gmail.com' },
+        { icon: 'heart-handshake', label: 'Ignite Minds Foundation', value: 'info@ignitemindsfoundation.org', href: 'mailto:info@ignitemindsfoundation.org' },
+        { icon: 'linkedin', label: 'Connect', value: 'LinkedIn', href: '#' },
+      ],
+      enquiryTags: ENQUIRIES.map(label => ({ label, selected: s.enquiry === label, select: () => this.setState({ enquiry: label }) })),
+      contactPlaceholder: { Speaking: 'Event name, date, location and audience…', Coaching: 'Where are you today, and where do you want to be?', Foundation: 'How would you like to partner or support?', Media: 'Publication or show, topic and deadline…', Other: 'How can we help?' }[s.enquiry],
+      contactErr: s.contactErr, contactSent: s.contactSent, contactOpen: !s.contactSent,
+      contactSentBody: `Your ${s.enquiry.toLowerCase()} enquiry is with the right person. Expect a reply within two business days.`,
+      submitContact: e => { e.preventDefault(); const f = new FormData(e.target); const err = this.valid(f, f.get('msg') ? {} : { msg: 'Please add a short message.' }); this.setState({ contactErr: err }); if (!Object.keys(err).length) this.setState({ contactSent: true }); },
+      resetContact: () => this.setState({ contactSent: false, contactErr: {} }),
+
+      showNewsletter: (p.showNewsletter ?? true) && s.page !== 'contact',
+      newsErr: s.newsErr, tallBtn: { height: 50 },
+      subscribe: e => { e.preventDefault(); const em = new FormData(e.target).get('email') || ''; if (!/^\S+@\S+\.\S+$/.test(em)) { this.setState({ newsErr: 'Please enter a valid email.' }); return; } this.setState({ newsErr: undefined }); e.target.reset(); this.showToast('You’re subscribed.', 'Look out for the next insight in your inbox.'); },
+
+      footerColumns: [
+        { title: 'Explore', links: [{ label: 'About', id: 'about' }, { label: 'Media', id: 'media' }, { label: 'Insights', id: 'insights' }, { label: 'Contact', id: 'contact' }] },
+        { title: 'Work with Dr. Paul', links: [{ label: 'Book for your event', id: 'speaking' }, { label: 'Request coaching', id: 'coaching' }, { label: 'Ignite Minds Foundation', id: 'foundation' }] },
+      ],
+      socials: [{ icon: 'linkedin', label: 'LinkedIn', href: '#' }, { icon: 'instagram', label: 'Instagram', href: '#' }, { icon: 'youtube', label: 'YouTube', href: '#' }, { icon: 'facebook', label: 'Facebook', href: '#' }],
+
+      playerOpen: !!pl, playing: pl || {}, closePlayer: () => this.setState({ playing: null }),
+      playerEmbed: yt ? `https://www.youtube.com/embed/${yt}?autoplay=1&rel=0` : '',
+      playerFile: file, playerEmpty: !!pl && !yt && !file,
+
+      toast: s.toast, closeToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

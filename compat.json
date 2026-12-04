@@ -1,0 +1,61 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Dr. Paul Amajor website redesign",
+  "entry": "Dr Paul Amajor Website v2.dc.html",
+  "pages": [
+    {
+      "path": "Dr Paul Amajor Website v2.dc.html",
+      "title": "Dr Paul Amajor Website v2",
+      "kind": "page"
+    },
+    {
+      "path": "Dr Paul Amajor Website.dc.html",
+      "title": "Dr Paul Amajor Website",
+      "kind": "page"
+    },
+    {
+      "path": "backups/Dr Paul Amajor Website v2 - before inner pages.dc.html",
+      "title": "Dr Paul Amajor Website v2 - before inner pages",
+      "kind": "page"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend 1a1b12dd776d)",
+  "createdAt": "2026-12-01T11:39:42.518Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/f82e0085-5d66-43c4-bb28-da937d2811d7",
+    "projectId": "f82e0085-5d66-43c4-bb28-da937d2811d7",
+    "exportedAt": "2026-12-01T11:39:42.518Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 3,
+      "ok": 0,
+      "partial": 3,
+      "notMigrated": 0
+    },
+    "items": [
+      {
+        "kind": "external_blocked",
+        "path": "backups/Dr Paul Amajor Website v2 - before inner pages.dc.html",
+        "text": "https://drpaulamajor.com/wp-content/uploads/2026/01/IMG_9018-1.webp\nhttps://drpaulamajor.com/wp-content/uploads/2025/12/IMG_1345-rotated-e1646596684908_imgupscaler.ai_General_4K.webp\nhttps://drpaulamajor.com/wp-content/uploads/2025/12/Rutgers-Business-School-Exec-Ed-Logo.webp\nhttps://drpaulamajor.com/wp-content/uploads/2025/12/Gemini_Generated_Image_xhrcoxhrcoxhrcox.webp\nhttps://drpaulamajor.com/wp-content/uploads/2026/01/logo-1.svg\nand 3 more addresses"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Dr Paul Amajor Website v2.dc.html",
+        "text": "https://drpaulamajor.com/wp-content/uploads/2026/01/IMG_9018-1.webp\nhttps://drpaulamajor.com/wp-content/uploads/2025/12/IMG_1345-rotated-e1646596684908_imgupscaler.ai_General_4K.webp\nhttps://drpaulamajor.com/wp-content/uploads/2025/12/Rutgers-Business-School-Exec-Ed-Logo.webp\nhttps://drpaulamajor.com/wp-content/uploads/2025/12/Gemini_Generated_Image_xhrcoxhrcoxhrcox.webp\nhttps://drpaulamajor.com/wp-content/uploads/2026/01/logo-1.svg\nand 9 more addresses"
+      },
+      {
+        "kind": "external_blocked",
+        "path": "Dr Paul Amajor Website.dc.html",
+        "text": "https://assets.mixkit.co/videos/23138/23138-720.mp4"
+      }
+    ],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}
