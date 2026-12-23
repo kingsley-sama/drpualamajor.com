@@ -1,0 +1,375 @@
+export const A = '/assets/';
+
+export const STOCK_SPEAKER = 'https://videos.pexels.com/video-files/7220082/7220082-uhd_2560_1440_25fps.mp4';
+export const HERO_POSTER = 'https://images.pexels.com/videos/7220082/pexels-photo-7220082.jpeg?auto=compress&w=1600';
+
+export const R = {
+  logoNavy: A + 'logo-navy.png',
+  logoWhite: A + 'logo-white.png',
+  photoBusy: A + 'photos/blog-busy-to-purposeful.jpg',
+  photoClass: A + 'photos/foundation-classroom.jpg',
+  pFache: A + 'partners/fache.png',
+  pBlackMen: A + 'partners/partner-images-1.png',
+  pDelphi: A + 'partners/partner-group-152.png',
+  p179479: A + 'partners/partner-179479.png',
+  drPaul: A + 'photos/dr-paul-portrait.png',
+  /** Standing portrait, 896x1188 — used in the home page's about block. */
+  drPaulStanding: A + 'photos/dr-paul-standing.jpg',
+  /** 2.3:1 banner — made for wide hero bands. */
+  aboutBanner: A + 'photos/about-banner.jpg',
+  /** Office portrait, 1.73:1. */
+  drPaulOffice: A + 'photos/dr-paul-office.jpg',
+  /** Relaxed standing portrait, 2:3. */
+  drPaulRelaxed: A + 'photos/dr-paul-relaxed.jpg',
+  /** Formal portrait, arms folded, 2:3. */
+  drPaulFormal: A + 'photos/dr-paul-formal.jpg',
+  /** Preaching, wide — the ministry hero. */
+  ministryPreaching: A + 'photos/ministry-preaching.jpg',
+  /** Speaking to a room, portrait. */
+  ministryRoom: A + 'photos/ministry-room.jpg',
+  /** On stage with a mic, portrait. */
+  ministryStage: A + 'photos/ministry-stage.jpg',
+};
+
+export const EMAIL = 'info.pcamajor@gmail.com';
+export const FOUNDATION_EMAIL = 'info@ignitemindsfoundation.org';
+
+export type Article = {
+  id: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  readTime: string;
+  image?: string;
+};
+
+export const ARTICLES: Article[] = [
+  {
+    id: 'busy',
+    category: 'Leadership',
+    title: 'Three mindset shifts to move from busy to purposeful',
+    excerpt:
+      'Being busy is not the same as being effective. These three mindset shifts will help you move from reactionary living to intentional, purpose-driven leadership.',
+    date: 'Dec 2025',
+    readTime: '5 min read',
+    image: R.photoBusy,
+  },
+  {
+    id: 'transition',
+    category: 'Purpose',
+    title: 'Finding clarity in seasons of transition',
+    excerpt:
+      'Transitions can feel like standing between two doors — one closing, the other not yet open. Clarity doesn’t always come instantly, but there is a wise way to walk through it.',
+    date: 'Nov 2025',
+    readTime: '6 min read',
+  },
+  {
+    id: 'faith',
+    category: 'Faith',
+    title: 'Bringing your faith into the workplace without compromise',
+    excerpt:
+      'You don’t have to choose between being effective at work and faithful to your convictions. The real challenge is learning how to integrate both.',
+    date: 'Oct 2025',
+    readTime: '4 min read',
+  },
+  {
+    id: 'beliefs',
+    category: 'Leadership',
+    title: 'Breaking limiting beliefs as a young leader',
+    excerpt:
+      'In my work with young adults and emerging leaders, I’ve learned that the greatest barriers are rarely external. They are the quiet, constant thoughts we never question.',
+    date: 'Sep 2025',
+    readTime: '5 min read',
+    image: R.photoClass,
+  },
+];
+
+export type Video = {
+  id: string;
+  title: string;
+  category: string;
+  image?: string;
+  placeholder?: string;
+  summary: string;
+  youtubeId?: string;
+};
+
+export const VIDEOS: Video[] = [
+  {
+    id: 'reel',
+    title: 'Showreel: on stage, in the boardroom, in the classroom',
+    category: 'Keynotes',
+    image: R.photoBusy,
+    summary: 'Highlights from Dr. Paul’s keynotes, panels and leadership roundtables.',
+  },
+  {
+    id: 'limits',
+    title: 'Breaking limitations as an emerging leader',
+    category: 'Keynotes',
+    placeholder: 'Keynote still',
+    summary: 'On the quiet beliefs that keep capable people small — and how to replace them.',
+  },
+  {
+    id: 'ignite',
+    title: 'Inside an Ignite Minds classroom',
+    category: 'Foundation',
+    image: R.photoClass,
+    summary: 'How the foundation equips young Nigerians with knowledge, mentorship and opportunity.',
+  },
+  {
+    id: 'busy',
+    title: 'From busy to purposeful',
+    category: 'Interviews',
+    placeholder: 'Interview still',
+    summary: 'A conversation on intentional, purpose-driven leadership.',
+  },
+  {
+    id: 'faith',
+    title: 'Faith at work, without compromise',
+    category: 'Ministry',
+    placeholder: 'Sermon still',
+    summary: 'Integrating conviction and excellence in professional life.',
+  },
+  {
+    id: 'equity',
+    title: 'Leading for health equity',
+    category: 'Panels',
+    placeholder: 'Panel still',
+    summary: 'Executive strategy for healthcare organizations that serve every community.',
+  },
+  {
+    id: 'clarity',
+    title: 'Finding clarity in seasons of transition',
+    category: 'Ministry',
+    placeholder: 'Sermon still',
+    summary: 'Walking wisely between one door closing and the next opening.',
+  },
+];
+
+export const MEDIA_CATEGORIES = ['Keynotes', 'Interviews', 'Panels', 'Ministry', 'Foundation'];
+export const INSIGHT_CATEGORIES = ['Leadership', 'Purpose', 'Faith'];
+export const ENQUIRIES = ['Speaking', 'Coaching', 'Foundation', 'Media', 'Other'];
+
+/**
+ * `k` is the square root of each mark's aspect ratio. The cell caps its width at
+ * band-height x k, which gives every logo roughly equal optical area — a wide
+ * wordmark gets more width and less height, a round seal the reverse.
+ */
+export const TRUSTED_LOGOS = [
+  { src: 'https://drpaulamajor.com/wp-content/uploads/2026/01/IMG_9018-1.webp', alt: 'Partner organization', k: 1.47 },
+  {
+    src: 'https://drpaulamajor.com/wp-content/uploads/2025/12/IMG_1345-rotated-e1646596684908_imgupscaler.ai_General_4K.webp',
+    alt: 'Partner organization',
+    k: 1.03,
+  },
+  {
+    src: 'https://drpaulamajor.com/wp-content/uploads/2025/12/Rutgers-Business-School-Exec-Ed-Logo.webp',
+    alt: 'Rutgers Business School Executive Education',
+    k: 1.5,
+  },
+  { src: R.pBlackMen, alt: '100 Black Men, Inc.', k: 1.0 },
+  { src: R.pFache, alt: 'American College of Healthcare Executives', k: 1.49 },
+  {
+    src: 'https://drpaulamajor.com/wp-content/uploads/2025/12/Gemini_Generated_Image_xhrcoxhrcoxhrcox.webp',
+    alt: 'Partner organization',
+    k: 1.0,
+  },
+  { src: 'https://drpaulamajor.com/wp-content/uploads/2026/01/logo-1.svg', alt: 'Partner organization', k: 2.72 },
+  { src: R.pDelphi, alt: 'Delphi Education Hub', k: 3.06 },
+  { src: R.p179479, alt: 'Partner organization', k: 2.04 },
+];
+
+export const FOUNDATION_PHOTOS = {
+  group: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7295.JPG.webp',
+  classroom: 'https://drpaulamajor.com/wp-content/uploads/2026/10/A_classroom_of_students_28713890739329-scaled.jpg',
+  outdoors: 'https://drpaulamajor.com/wp-content/uploads/2026/10/michael-ali-dPuMBIbvDCg-unsplash.webp',
+  mentorship: 'https://drpaulamajor.com/wp-content/uploads/2026/07/IMG_1090-scaled.webp',
+  outreach: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7356-2-scaled.webp',
+  scholarship: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7289.webp',
+  who: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7791.webp',
+};
+
+export const ROLES = [
+  {
+    n: '01',
+    title: 'Healthcare leadership',
+    body: 'Physician and Fellow of the American College of Healthcare Executives, advising on strategy and health equity.',
+  },
+  {
+    n: '02',
+    title: 'Mentorship & coaching',
+    body: 'Coaching young adults and emerging leaders across the United States and Nigeria to clarify direction and act with confidence.',
+  },
+  {
+    n: '03',
+    title: 'Faith & ministry',
+    body: 'Youth minister and faith-centered teacher, helping people integrate conviction with excellence at work.',
+  },
+  {
+    n: '04',
+    title: 'Philanthropy',
+    body: 'Founder of Ignite Minds Foundation, investing in the education and socio-economic growth of Nigerian youth.',
+  },
+];
+
+export const TOPICS = [
+  { n: '01', title: 'Breaking limitations', body: 'Confronting the quiet, constant beliefs that keep emerging leaders small.' },
+  { n: '02', title: 'From busy to purposeful', body: 'Mindset shifts for intentional, purpose-driven leadership.' },
+  { n: '03', title: 'Faith at work, without compromise', body: 'Integrating conviction and excellence in professional life.' },
+  { n: '04', title: 'Leading for health equity', body: 'Executive strategy for healthcare organizations that serve every community.' },
+];
+
+export const BOOKING_STEPS = [
+  { n: 1, title: 'Submit your request', body: 'Takes about two minutes.' },
+  { n: 2, title: 'Discovery call', body: 'We align on audience, goals and message.' },
+  { n: 3, title: 'Confirmation', body: 'Agreement, travel and tech details.' },
+];
+
+export const BOOKING_FORMATS = ['Keynote', 'Workshop', 'Panel / fireside', 'Church / ministry', 'Commencement'];
+export const AUDIENCE_SIZES = ['Under 50', '50–200', '200–1,000', '1,000+'];
+export const MODE_OPTIONS = [
+  { value: 'person', label: 'In person', description: 'U.S., Nigeria or international' },
+  { value: 'virtual', label: 'Virtual', description: 'Zoom, Teams, livestream' },
+];
+
+export const SPEAKING_FAQ = [
+  {
+    question: 'Does Dr. Paul travel for events?',
+    answer:
+      'Yes — across the United States, Nigeria and internationally. Virtual keynotes and workshops are also available.',
+  },
+  {
+    question: 'How far in advance should we book?',
+    answer:
+      'We recommend 8–12 weeks for in-person events; shorter timelines are sometimes possible for virtual sessions.',
+  },
+  {
+    question: 'Can the message be tailored to our audience?',
+    answer: 'Every engagement begins with a discovery call so the message fits your audience, theme and goals.',
+  },
+  {
+    question: 'Do you speak at faith-based events?',
+    answer: 'Yes. Dr. Paul regularly ministers at churches, youth conferences and faith-centered gatherings.',
+  },
+];
+
+export const COACH_PILLARS = [
+  { n: '01', icon: 'sparkles', title: 'Clarity', body: 'Defining your calling, values and direction — in career, leadership and faith.' },
+  {
+    n: '02',
+    icon: 'arrow-up-right',
+    title: 'Courage',
+    body: 'Naming the fears and limiting beliefs that hold you back, and replacing them with conviction.',
+  },
+  { n: '03', icon: 'check', title: 'Discipline', body: 'Building the habits, systems and accountability that turn plans into progress.' },
+];
+
+export const COACH_STAGES = ['Student', 'Early career', 'Mid-career professional', 'Executive / founder', 'Ministry leader'];
+export const FOCUS_TAGS = [
+  'Clarity on my calling',
+  'Career direction',
+  'Leadership',
+  'Overcoming fear',
+  'Faith & work',
+  'Habits & discipline',
+];
+export const COACH_MODES = [
+  { value: 'virtual', label: 'Virtual' },
+  { value: 'person', label: 'In person' },
+];
+
+export const CONTACT_LINES = [
+  { icon: 'mail', label: 'General & speaking', value: EMAIL, href: 'mailto:' + EMAIL },
+  { icon: 'heart-handshake', label: 'Ignite Minds Foundation', value: FOUNDATION_EMAIL, href: 'mailto:' + FOUNDATION_EMAIL },
+  { icon: 'linkedin', label: 'Connect', value: 'LinkedIn', href: '#' },
+];
+
+export const CONTACT_PLACEHOLDERS: Record<string, string> = {
+  Speaking: 'Event name, date, location and audience…',
+  Coaching: 'Where are you today, and where do you want to be?',
+  Foundation: 'How would you like to partner or support?',
+  Media: 'Publication or show, topic and deadline…',
+  Other: 'How can we help?',
+};
+
+export const HOME_QUOTES = [
+  '“Consider this your invitation to journey with me — to grow, to lead, and to make a lasting difference in the lives of others.”',
+  '“The greatest barriers are rarely external.”',
+  '“Clarity doesn’t always come instantly — but it always comes to those who keep walking.”',
+  '“When young people are empowered with education and opportunity, they become the architects of a better future.”',
+];
+
+export const SOCIALS = [
+  { icon: 'linkedin', label: 'LinkedIn', href: '#' },
+  { icon: 'instagram', label: 'Instagram', href: '#' },
+  { icon: 'youtube', label: 'YouTube', href: '#' },
+  { icon: 'facebook', label: 'Facebook', href: '#' },
+];
+
+export const FOOTER_COLUMNS = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Media', href: '/media' },
+      { label: 'Insights', href: '/insights' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    title: 'Work with Dr. Paul',
+    links: [
+      { label: 'Book for your event', href: '/speaking' },
+      { label: 'Request coaching', href: '/coaching' },
+      { label: 'Ignite Minds Foundation', href: '/foundation' },
+    ],
+  },
+];
+
+export const NAV_DRAWER_LINKS = [
+  { label: 'Home', href: '/', desc: 'Back to the start' },
+  { label: 'Ministry', href: '/media', desc: 'Sermons, conversations and talks' },
+  { label: 'About', href: '/about', desc: 'Story, credentials and recognition' },
+  { label: 'Ignite Minds Foundation', href: '/foundation', desc: 'Donate or partner with us' },
+  { label: 'Contact', href: '/contact', desc: 'Media, partnerships and questions' },
+];
+
+/** Drawer links for the foundation page — its own sections, not the main site's. */
+export const FOUNDATION_DRAWER_LINKS = [
+  { label: 'Who we are', href: '/foundation#fdn-who', desc: 'From aspiration to achievement' },
+  { label: 'What we do', href: '/foundation#fdn-approach', desc: 'The four steps of our work' },
+  { label: 'Our projects', href: '/foundation#fdn-focus', desc: 'Education, empowerment, careers' },
+  { label: 'Mission & vision', href: '/foundation#fdn-mission', desc: 'Why the foundation exists' },
+  { label: 'Our moments', href: '/foundation#fdn-moments', desc: 'Photographs from the programmes' },
+  { label: 'Get involved', href: '/foundation#fdn-involved', desc: 'Donate or partner with us' },
+  { label: 'Dr. Paul Amajor', href: '/', desc: 'Back to the main site' },
+];
+
+export const SECTION_TABS: Record<string, [string, string][]> = {
+  about: [
+    ['about-story', 'My story'],
+    ['about-roles', 'What I do'],
+    ['about-award', 'Recognition'],
+    ['about-foundation', 'Foundation'],
+    ['about-affiliations', 'Affiliations'],
+  ],
+  speaking: [
+    ['speak-overview', 'Overview'],
+    ['speak-topics', 'Signature topics'],
+    ['booking', 'Book Dr. Paul'],
+    ['speak-faq', 'FAQ'],
+  ],
+  coaching: [
+    ['coach-areas', 'Focus areas'],
+    ['coach-who', 'Who it’s for'],
+    ['coach-request', 'Request a session'],
+  ],
+  foundation: [
+    ['fdn-stats', 'Our impact'],
+    ['fdn-who', 'Who we are'],
+    ['fdn-mission', 'Mission & vision'],
+    ['fdn-approach', 'Our approach'],
+    ['fdn-involved', 'Get involved'],
+  ],
+};

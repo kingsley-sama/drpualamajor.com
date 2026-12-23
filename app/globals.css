@@ -1,0 +1,249 @@
+@import '../styles/fonts.css';
+@import '../styles/colors.css';
+@import '../styles/typography.css';
+@import '../styles/spacing.css';
+@import '../styles/effects.css';
+@import '../styles/base.css';
+
+/* ---- v2 (black) palette overrides, ported from the artifact ---- */
+:root {
+  --navy-950: #050505; --navy-900: #0E0E0E; --navy-800: #222222; --navy-700: #363636; --navy-600: #4F4F4F;
+  --navy-500: #757575; --navy-300: #B5B5B5; --navy-200: #D4D4D4; --navy-100: #ECECEA; --navy-50: #F6F5F2;
+  --gold-700: #7A5A10; --gold-600: #A27A1C; --gold-500: #D6A62E; --gold-400: #E4BF5A; --gold-300: #F0D68D;
+  --gold-100: #FAF0D4; --gold-50: #FDF8EB;
+  --paper: #F7F4EE; --stone-100: #EFEBE3; --stone-200: #E3DED4; --ink: #111111; --grey-600: #555555; --grey-500: #777777;
+  --radius-lg: 8px; --radius-xl: 12px; --radius-button: 4px; --radius-card: 8px; --radius-image: 8px; --radius-input: 4px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -8px rgba(0, 0, 0, .14);
+  --shadow-3: 0 2px 4px rgba(0, 0, 0, .05), 0 24px 48px -16px rgba(0, 0, 0, .24);
+}
+:root {
+  --white: #0A0A0A; --paper: #111111; --stone-100: #181818; --stone-200: #242424; --grey-300: #333333;
+  --grey-400: #5C5C5C; --grey-500: #8A8A8A; --grey-600: #A6A6A6; --grey-700: #C9C9C9; --ink: #E6E4DF;
+  --navy-950: #000000; --navy-900: #F4F2ED; --navy-800: #FFFFFF; --navy-700: #DAD7D0; --navy-600: #BDB9B1;
+  --navy-500: #8F8B84; --navy-300: #5E5B56; --navy-200: #8C8C8C; --navy-100: #2A2A2A; --navy-50: #161616;
+  --gold-700: #E4BF5A; --gold-600: #D9B04A; --gold-500: #D6A62E; --gold-400: #E4BF5A; --gold-300: #F0D68D;
+  --gold-100: #2A2210; --gold-50: #1C170B;
+  --green-600: #4CC38A; --green-100: #0F2219; --red-600: #F0705F; --red-100: #2A1210; --amber-100: #2A1E0B;
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -8px rgba(0, 0, 0, .6);
+  --shadow-3: 0 2px 4px rgba(0, 0, 0, .4), 0 24px 48px -16px rgba(0, 0, 0, .7);
+}
+
+body { background: #0A0A0A; color: #E6E4DF; }
+html { scroll-behavior: smooth; }
+a { color: var(--navy-900); }
+a:hover { color: var(--navy-700); }
+
+/* ---- animations ---- */
+@keyframes dpa-panout { 0% { transform: scale(1.55); transform-origin: 62% 34%; } 100% { transform: scale(1); transform-origin: 62% 34%; } }
+@keyframes dpa-kenburns { 0% { transform: scale(1.14) translate(1.5%, 1%); } 100% { transform: scale(1) translate(0, 0); } }
+@keyframes dpa-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dpa-drawer { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes dpa-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  [data-panout], [data-marquee] { animation: none !important; }
+}
+
+.dpa-marquee { display: flex; width: max-content; animation: dpa-marquee 60s linear infinite; }
+.dpa-marquee:hover { animation-play-state: paused; }
+
+/* ---- hover helpers (replacing the artifact's style-hover attribute) ---- */
+.hv-pill:hover { background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .42); color: #FFFFFF; }
+.hv-pill-on:hover { background: var(--gold-500); color: var(--navy-950); }
+.hv-logo:hover { opacity: .8; }
+.hv-pill-light:hover { background: rgba(17, 17, 17, .05); border-color: rgba(17, 17, 17, .32); }
+.hv-pill-light-on:hover { background: #D94E38; border-color: #D94E38; color: #FFFFFF; }
+.hv-icon:hover { background: rgba(255, 255, 255, .12); }
+.hv-drawer-link:hover { color: var(--gold-300); }
+.page-light .hv-drawer-link:hover { color: #D94E38; }
+.hv-gold:hover { background: var(--gold-400); color: #0A0A0A; }
+.hv-white:hover { color: #FFFFFF; }
+.hv-hero-link { border-bottom: 1.5px solid transparent; }
+.hv-hero-link:hover { color: #FFFFFF; border-bottom-color: var(--gold-400); }
+.hv-outline-light:hover { background: rgba(255, 255, 255, .08); border-color: #FFFFFF; color: #FFFFFF; }
+.hv-dark-btn:hover { background: #2A2A2A; border-color: #3A3A3A; color: #FFFFFF; }
+.hv-underline:hover { border-color: #E2B65C; color: #FFFFFF; }
+.hv-black-pill:hover { background: #2A2A2A; color: #FFFFFF; }
+.hv-opacity:hover { opacity: .86; color: #FFFFFF; }
+.hv-opacity-9:hover { opacity: .9; color: #0A0A0A; }
+.hv-press:hover { opacity: .82; }
+.hv-tint-dark:hover { background: rgba(0, 0, 0, .06); color: #0A0A0A; }
+.hv-tint-dark-8:hover { background: rgba(0, 0, 0, .08); color: #0A0A0A; }
+.hv-tint-light:hover { background: rgba(255, 255, 255, .08); color: #FFFFFF; }
+.hv-tab:hover { background: rgba(255, 255, 255, .08); color: #FFFFFF; }
+.hv-footer-link:hover { color: #FFFFFF; }
+.hv-gold-300:hover { color: var(--gold-300); }
+.hv-social:hover { background: rgba(255, 255, 255, .1); color: #FFFFFF; }
+.hv-partner:hover { background: rgba(20, 32, 34, .06); color: #0A0A0A; }
+
+/* ---- responsive helpers (inline styles can't carry media queries) ---- */
+
+/* A cell that spans two columns only once there are two columns to span. */
+.span-2-wide { grid-column: auto; }
+@media (min-width: 760px) { .span-2-wide { grid-column: span 2; } }
+
+/* Default inner-page hero band; shorter on phones, where 82vh is most of the screen. */
+.page-hero { min-height: clamp(600px, 82vh, 780px); padding-top: clamp(150px, 16vw, 200px); }
+@media (max-width: 640px) {
+  /* Partner marquee: smaller marks and tighter spacing on a phone. */
+  .logo-section { padding: 22px 0 !important; }
+  .logo-head { padding-bottom: 12px !important; }
+  .logo-cell { padding: 0 3px !important; }
+  .logo-strip { --logo-h: 46px; gap: 14px !important; padding-right: 14px !important; }
+
+  .site-header-inner { padding-left: 14px !important; padding-right: 14px !important; }
+  /* footer link columns sit side by side rather than stacking */
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px 20px !important; }
+  .footer-brand { grid-column: span 2; }
+  /* one heading wraps to two lines; hold both so the links start level */
+  .footer-col-title { line-height: 1.3; min-height: 2.8em; }
+}
+
+/* Small phones: step the collaboration lockup down so it clears the menu button. */
+@media (max-width: 370px) {
+  .site-header-inner .brand-wordmark { font-size: 9.5px !important; letter-spacing: .16em !important; }
+  .site-header-inner .ignite-mark { width: 21px !important; height: 21px !important; }
+  .site-header-inner .ignite-name { font-size: 10px !important; }
+  .site-header-inner .ignite-sub { font-size: 6px !important; letter-spacing: .18em !important; }
+}
+
+/* The collaboration band above the footer. */
+.fdn-lockup { display: flex; align-items: center; justify-content: center; gap: clamp(16px,3vw,40px); flex-wrap: wrap; }
+.fdn-lockup .ignite-mark { width: clamp(44px, 6vw, 72px) !important; height: clamp(44px, 6vw, 72px) !important; }
+.fdn-lockup .ignite-name { font-size: clamp(22px, 2.9vw, 38px) !important; }
+.fdn-lockup .ignite-sub { font-size: clamp(9px, 1vw, 13px) !important; margin-top: clamp(4px,.6vw,8px) !important; }
+@media (max-width: 640px) {
+  /* stack it so the ✕ sits between the two marks rather than trailing one */
+  .fdn-lockup { flex-direction: column; gap: 16px; }
+}
+
+@media (max-width: 640px) {
+  .page-hero { min-height: 66vh; padding-top: 104px; }
+  .page-hero-tabs { padding-bottom: 28px !important; margin-top: 24px !important; justify-content: flex-start !important; }
+  /* Centred text over a centred subject fights the photo and wraps raggedly.
+     Left-aligned copy reads better and keeps the face clear. */
+  .page-hero-copy { align-items: flex-start !important; text-align: left !important; }
+  .page-hero-copy h1 { font-size: clamp(34px, 9.5vw, 42px) !important; line-height: 1.06 !important; }
+  .page-hero-copy p { font-size: 16px !important; margin-top: 14px !important; max-width: 34ch !important; }
+  .page-hero-copy > span:first-child { margin-bottom: 12px !important; }
+  /* On a narrow screen the copy sits across the middle of the photo, so the
+     desktop scrim isn't under it. This adds shade exactly where the text is. */
+  .page-hero-shade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, .74) 0%, rgba(0, 0, 0, .46) 46%, rgba(0, 0, 0, 0) 74%);
+  }
+}
+
+/* Touch targets: comfortable on phones without changing the desktop look. */
+@media (max-width: 640px) {
+  .hv-social { width: 44px !important; height: 44px !important; }
+  .hv-footer-link { padding-block: 6px; }
+  /* Tag renders aria-pressed; this catches every filter/topic pill. */
+  button[aria-pressed] { min-height: 40px; }
+}
+
+/* Home hero on phones: the headline's hard line breaks fragment into six lines
+   at this width, so let the text wrap on its own and size it to the screen. */
+@media (max-width: 640px) {
+  .home-hero { min-height: 100svh; padding-top: 112px; }
+  .home-hero-copy {
+    padding-bottom: max(36px, env(safe-area-inset-bottom));
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  .home-hero-title br { display: none; }
+  .home-hero-title {
+    font-size: clamp(34px, 9.6vw, 44px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.03em !important;
+  }
+  .home-hero-eyebrow {
+    font-size: 11px !important;
+    letter-spacing: .16em !important;
+    margin-bottom: 12px !important;
+  }
+  .home-hero-lead {
+    font-size: 16px !important;
+    max-width: 34ch !important;
+    margin-top: 14px !important;
+  }
+  .home-hero-cta { gap: 10px !important; margin-top: 22px !important; width: 100%; }
+  .home-hero-cta a { flex: 1 1 0; min-width: 132px; height: 52px !important; }
+  /* the hero's own gradient is tuned for a wide frame; deepen the foot of it */
+  .home-hero-shade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .42) 40%, rgba(0, 0, 0, 0) 68%);
+  }
+}
+
+/* About page: on phones the hero carries the portrait, so the photo beside the
+   write-up is redundant. The band also grows to suit a 2:3 image. */
+@media (max-width: 640px) {
+  .about-hero { min-height: min(148vw, 660px) !important; }
+  .about-hero .page-hero-img-swap { object-position: 50% 18% !important; }
+  .about-story-photo { display: none; }
+}
+
+/* Foundation: buttons, pills and links in the hero's coral. */
+.fdn-btn-blue:hover { background: #D94E38 !important; }
+.fdn-btn-outline:hover { background: rgba(242, 101, 79, .08); }
+.fdn-btn-white:hover { opacity: .9; }
+.fdn-btn-dark:hover { background: #22262B !important; }
+.fdn-pill:hover { background: #FBD9D2 !important; }
+.fdn-link:hover { color: #D94E38; text-decoration: underline; text-underline-offset: 4px; }
+.fdn-action:hover { filter: brightness(1.08); }
+@media (max-width: 640px) {
+  .fdn-hero-actions { width: 100%; }
+  .fdn-hero-actions > * { flex: 1 1 100%; }
+}
+
+/* "What we do" as a pathway: four steps under a shared rule, read left to right. */
+.fdn-pathway {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 40px);
+  width: 100%;
+}
+.fdn-step { display: flex; flex-direction: column; gap: 10px; }
+.fdn-step-rule { height: 2px; background: rgba(34, 38, 43, .16); }
+@media (max-width: 820px) { .fdn-pathway { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+@media (max-width: 430px) { .fdn-pathway { grid-template-columns: 1fr; gap: 22px; } }
+
+/* Moments gallery: a six-column bed the tiles span across unevenly. */
+.fdn-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.fdn-gallery > * { grid-column: span 2; aspect-ratio: 4 / 3; }
+.fdn-gallery > .wide { grid-column: span 4; }
+@media (max-width: 900px) {
+  .fdn-gallery { grid-template-columns: repeat(2, 1fr); }
+  .fdn-gallery > * { grid-column: span 1; }
+  .fdn-gallery > .wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+}
+
+/* Who-we-are collage: two stacked tiles, one tall tile, one brand card. */
+.fdn-collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
+  gap: clamp(10px, 1.2vw, 18px);
+}
+.fdn-collage > .tall { grid-row: span 2; aspect-ratio: auto; height: 100%; }
+
+/* Horizontally scrolling pill bars: fade the edges so it reads as scrollable. */
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+}
+@media (min-width: 640px) { .scroll-fade { -webkit-mask-image: none; mask-image: none; } }
+
+em.serif, .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

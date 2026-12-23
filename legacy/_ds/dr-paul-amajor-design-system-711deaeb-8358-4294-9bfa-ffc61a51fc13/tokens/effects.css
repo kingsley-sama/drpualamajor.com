@@ -1,0 +1,24 @@
+:root{
+--radius-none:0;--radius-xs:4px;--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;--radius-pill:999px;
+--radius-button:var(--radius-pill);--radius-input:var(--radius-md);--radius-card:var(--radius-lg);--radius-image:var(--radius-lg);
+--border-hair:1px solid var(--border-subtle);--border-input:1px solid var(--border-default);
+--shadow-1:0 1px 2px rgba(12,35,64,.06);
+--shadow-2:0 1px 2px rgba(12,35,64,.04),0 8px 24px -8px rgba(12,35,64,.12);
+--shadow-3:0 2px 4px rgba(12,35,64,.04),0 24px 48px -16px rgba(12,35,64,.20);
+--shadow-focus:var(--focus-ring);
+--ease-out:cubic-bezier(.2,.7,.2,1); /* @kind other */
+--ease-in-out:cubic-bezier(.65,0,.35,1); /* @kind other */
+
+--dur-fast:140ms; /* @kind other */
+--dur-base:220ms; /* @kind other */
+--dur-slow:420ms; /* @kind other */
+--dur-reveal:700ms; /* @kind other */
+
+--blur-nav:saturate(1.4) blur(14px); /* @kind other */
+
+--z-nav:50; /* @kind other */
+--z-overlay:80; /* @kind other */
+--z-dialog:90; /* @kind other */
+--z-toast:100; /* @kind other */
+
+}
