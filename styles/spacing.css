@@ -10,11 +10,18 @@
    container-max moves 1240 -> 1280 to absorb the 20px the gutter gained on
    each side, so the content column and the margins on a wide desktop are
    exactly what they were; everything below it gains. */
---container-max:1280px;--container-narrow:760px;--container-wide:1440px;--gutter:clamp(22px,5.6vw,60px); /* @kind spacing */
+--container-max:1280px;--container-narrow:760px;--container-wide:1440px;--gutter:clamp(26px,7vw,60px); /* @kind spacing */
 
 --section-y:clamp(72px,10vw,136px); /* @kind spacing */
 --section-y-tight:clamp(48px,6vw,80px); /* @kind spacing */
---section-y-band:clamp(26px,3.2vw,46px); /* @kind spacing */
+/* The marquee is a band rather than a section, so it sets its own rhythm; it
+   still needs clear air above it, because on the home page it lands directly
+   under the hero's buttons. */
+--section-y-band:clamp(44px,4.6vw,64px); /* @kind spacing */
+/* The first section under a full-bleed hero. Less than a section-to-section
+   gap, because the hero already separates it, but not the 48px it used to be
+   on a phone — that read as cramped. */
+--section-y-after-hero:clamp(76px,8.5vw,112px); /* @kind spacing */
 
 --nav-height:76px; /* @kind spacing */
 }

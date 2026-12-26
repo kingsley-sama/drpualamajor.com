@@ -54,6 +54,33 @@ const MINISTRY = `${MEDIA_BASE.replace('/hero', '')}/photos/ministry`;
  * it, which said nothing about ministry; the coaching card had a casual
  * portrait where the studio shoot had a far better one.
  */
+/**
+ * Images that used to be fetched from the old WordPress site.
+ *
+ * Serving them from there cost a third DNS, TCP and TLS handshake on every
+ * page — about 270ms before a byte arrived — on an origin this project does
+ * not control and that disappears whenever that site does.
+ */
+/**
+ * Article images, cut to ArticleCard's own 3:2.
+ *
+ * Two of the four articles had no image at all, and a leadership piece was
+ * borrowing the foundation's classroom photograph.
+ */
+const INSIGHTS_IMG = `${MEDIA_BASE.replace('/hero', '')}/photos/insights`;
+
+export const INSIGHT_IMAGE = {
+  /** Looking up, warm light — clarity after a season of change. */
+  transition: `${INSIGHTS_IMG}/insight-transition.webp`,
+  /** Scripture on the screen behind him. */
+  faith: `${INSIGHTS_IMG}/insight-faith.webp`,
+  /** Studio profile, considered rather than performing. */
+  beliefs: `${INSIGHTS_IMG}/insight-beliefs.webp`,
+} as const;
+
+const PARTNERS = `${MEDIA_BASE.replace('/hero', '')}/photos/partners`;
+const FOUNDATION_IMG = `${MEDIA_BASE.replace('/hero', '')}/photos/foundation`;
+
 export const HOME_CARD = {
   ministry: `${MEDIA_BASE.replace('/hero', '')}/photos/cards/home-card-ministry.jpg`,
   coaching: `${MEDIA_BASE.replace('/hero', '')}/photos/cards/home-card-coaching-seated.jpg`,
@@ -103,31 +130,31 @@ export function heroSources(clip: HeroClip, cut: HeroCut) {
 }
 
 export const R = {
-  logoNavy: A + 'logo-navy.png',
-  logoWhite: A + 'logo-white.png',
-  photoBusy: A + 'photos/blog-busy-to-purposeful.jpg',
-  photoClass: A + 'photos/foundation-classroom.jpg',
-  pFache: A + 'partners/fache.png',
-  pBlackMen: A + 'partners/partner-images-1.png',
+  logoNavy: A + 'logo-navy.webp',
+  logoWhite: A + 'logo-white.webp',
+  photoBusy: A + 'photos/blog-busy-to-purposeful.webp',
+  photoClass: A + 'photos/foundation-classroom.webp',
+  pFache: A + 'partners/fache.webp',
+  pBlackMen: A + 'partners/partner-images-1.webp',
   pDelphi: A + 'partners/partner-group-152.png',
-  p179479: A + 'partners/partner-179479.png',
-  drPaul: A + 'photos/dr-paul-portrait.png',
+  p179479: A + 'partners/partner-179479.webp',
+  drPaul: A + 'photos/dr-paul-portrait.webp',
   /** Standing portrait, 896x1188 — used in the home page's about block. */
-  drPaulStanding: A + 'photos/dr-paul-standing.jpg',
+  drPaulStanding: A + 'photos/dr-paul-standing.webp',
   /** 2.3:1 banner — made for wide hero bands. */
-  aboutBanner: A + 'photos/about-banner.jpg',
+  aboutBanner: A + 'photos/about-banner.webp',
   /** Office portrait, 1.73:1. */
-  drPaulOffice: A + 'photos/dr-paul-office.jpg',
+  drPaulOffice: A + 'photos/dr-paul-office.webp',
   /** Relaxed standing portrait, 2:3. */
-  drPaulRelaxed: A + 'photos/dr-paul-relaxed.jpg',
+  drPaulRelaxed: A + 'photos/dr-paul-relaxed.webp',
   /** Formal portrait, arms folded, 2:3. */
-  drPaulFormal: A + 'photos/dr-paul-formal.jpg',
+  drPaulFormal: A + 'photos/dr-paul-formal.webp',
   /** Preaching, wide — the ministry hero. */
-  ministryPreaching: A + 'photos/ministry-preaching.jpg',
+  ministryPreaching: A + 'photos/ministry-preaching.webp',
   /** Speaking to a room, portrait. */
-  ministryRoom: A + 'photos/ministry-room.jpg',
+  ministryRoom: A + 'photos/ministry-room.webp',
   /** On stage with a mic, portrait. */
-  ministryStage: A + 'photos/ministry-stage.jpg',
+  ministryStage: A + 'photos/ministry-stage.webp',
 };
 
 export const EMAIL = 'info.pcamajor@gmail.com';
@@ -157,6 +184,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'transition',
     category: 'Purpose',
+    image: INSIGHT_IMAGE.transition,
     title: 'Finding clarity in seasons of transition',
     excerpt:
       'Transitions can feel like standing between two doors — one closing, the other not yet open. Clarity doesn’t always come instantly, but there is a wise way to walk through it.',
@@ -166,6 +194,7 @@ export const ARTICLES: Article[] = [
   {
     id: 'faith',
     category: 'Faith',
+    image: INSIGHT_IMAGE.faith,
     title: 'Bringing your faith into the workplace without compromise',
     excerpt:
       'You don’t have to choose between being effective at work and faithful to your convictions. The real challenge is learning how to integrate both.',
@@ -180,7 +209,7 @@ export const ARTICLES: Article[] = [
       'In my work with young adults and emerging leaders, I’ve learned that the greatest barriers are rarely external. They are the quiet, constant thoughts we never question.',
     date: 'Sep 2025',
     readTime: '5 min read',
-    image: R.photoClass,
+    image: INSIGHT_IMAGE.beliefs,
   },
 ];
 
@@ -261,37 +290,37 @@ export const ENQUIRIES = ['Speaking', 'Coaching', 'Foundation', 'Media', 'Other'
  * wordmark gets more width and less height, a round seal the reverse.
  */
 export const TRUSTED_LOGOS = [
-  { src: 'https://drpaulamajor.com/wp-content/uploads/2026/01/IMG_9018-1.webp', alt: 'Partner organization', k: 1.47 },
+  { src: `${PARTNERS}/partner-1.webp`, alt: 'Partner organization', k: 1.47 },
   {
-    src: 'https://drpaulamajor.com/wp-content/uploads/2025/12/IMG_1345-rotated-e1646596684908_imgupscaler.ai_General_4K.webp',
+    src: `${PARTNERS}/partner-2.webp`,
     alt: 'Partner organization',
     k: 1.03,
   },
   {
-    src: 'https://drpaulamajor.com/wp-content/uploads/2025/12/Rutgers-Business-School-Exec-Ed-Logo.webp',
+    src: `${PARTNERS}/partner-rutgers.webp`,
     alt: 'Rutgers Business School Executive Education',
     k: 1.5,
   },
   { src: R.pBlackMen, alt: '100 Black Men, Inc.', k: 1.0 },
   { src: R.pFache, alt: 'American College of Healthcare Executives', k: 1.49 },
   {
-    src: 'https://drpaulamajor.com/wp-content/uploads/2025/12/Gemini_Generated_Image_xhrcoxhrcoxhrcox.webp',
+    src: `${PARTNERS}/partner-3.webp`,
     alt: 'Partner organization',
     k: 1.0,
   },
-  { src: 'https://drpaulamajor.com/wp-content/uploads/2026/01/logo-1.svg', alt: 'Partner organization', k: 2.72 },
+  { src: `${PARTNERS}/partner-4.svg`, alt: 'Partner organization', k: 2.72 },
   { src: R.pDelphi, alt: 'Delphi Education Hub', k: 3.06 },
   { src: R.p179479, alt: 'Partner organization', k: 2.04 },
 ];
 
 export const FOUNDATION_PHOTOS = {
-  group: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7295.JPG.webp',
-  classroom: 'https://drpaulamajor.com/wp-content/uploads/2026/10/A_classroom_of_students_28713890739329-scaled.jpg',
-  outdoors: 'https://drpaulamajor.com/wp-content/uploads/2026/10/michael-ali-dPuMBIbvDCg-unsplash.webp',
-  mentorship: 'https://drpaulamajor.com/wp-content/uploads/2026/07/IMG_1090-scaled.webp',
-  outreach: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7356-2-scaled.webp',
-  scholarship: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7289.webp',
-  who: 'https://drpaulamajor.com/wp-content/uploads/2026/10/IMG_7791.webp',
+  group: `${FOUNDATION_IMG}/foundation-group.webp`,
+  classroom: `${FOUNDATION_IMG}/foundation-classroom-wide.webp`,
+  outdoors: `${FOUNDATION_IMG}/foundation-outdoors.webp`,
+  mentorship: `${FOUNDATION_IMG}/foundation-mentorship.webp`,
+  outreach: `${FOUNDATION_IMG}/foundation-outreach.webp`,
+  scholarship: `${FOUNDATION_IMG}/foundation-scholarship.webp`,
+  who: `${FOUNDATION_IMG}/foundation-who.webp`,
 };
 
 export const ROLES = [

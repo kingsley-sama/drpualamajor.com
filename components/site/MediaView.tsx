@@ -55,7 +55,7 @@ export function MediaView() {
         tabs={<FilterTabs label="Media" items={tabs} value={cat} onChange={setCat} anchor="media-list" />}
       />
 
-      <section id="media-list" style={{ padding: 'clamp(48px,6vw,80px) 0 var(--section-y)', scrollMarginTop: 112 }}>
+      <section id="media-list" style={{ padding: 'var(--section-y-after-hero) 0 var(--section-y)', scrollMarginTop: 112 }}>
         <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           {featured && (
             <Reveal

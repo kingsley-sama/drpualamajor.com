@@ -35,7 +35,7 @@ export function InsightsView() {
         tabs={<FilterTabs label="Insights" items={tabs} value={cat} onChange={setCat} anchor="insights-list" />}
       />
 
-      <section id="insights-list" style={{ padding: 'clamp(48px,6vw,80px) 0 var(--section-y)', scrollMarginTop: 112 }}>
+      <section id="insights-list" style={{ padding: 'var(--section-y-after-hero) 0 var(--section-y)', scrollMarginTop: 112 }}>
         <Reveal style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
             <div style={{ flex: '1 1 300px', minWidth: 0 }}>

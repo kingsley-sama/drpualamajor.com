@@ -85,7 +85,10 @@ export function ArticleCard({
             fontWeight: 700,
             color: 'var(--navy-900)',
             margin: 0,
-            textDecoration: h ? 'underline' : 'none',
+            // textDecorationLine, not the textDecoration shorthand: mixing the
+            // shorthand with the longhands below makes React warn, because on
+            // a rerender the shorthand can reset what the longhands set.
+            textDecorationLine: h ? 'underline' : 'none',
             textDecorationColor: 'var(--gold-500)',
             textDecorationThickness: 1.5,
             textUnderlineOffset: 4,

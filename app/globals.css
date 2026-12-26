@@ -115,8 +115,13 @@ html[data-reveal-ready] [data-reveal][data-reveal-instant] { transition: none; }
 .ministry-hero { min-height: clamp(640px, 94vh, 900px); }
 @media (max-width: 640px) {
   /* Partner marquee: smaller marks and tighter spacing on a phone. */
-  .logo-section { padding: 22px 0 !important; }
-  .logo-head { padding-bottom: 12px !important; }
+  .logo-section { padding: 40px 0 !important; }
+  .logo-head { padding-bottom: 12px !important; gap: 12px !important; }
+  /* The 40px rule, its gap and the gutters left the label about 266px at
+     375px wide, and it wants 267 — so it wrapped onto a second line. Take the
+     space back from the rule and the tracking rather than the type size. */
+  .logo-head > span:first-child { width: 28px !important; }
+  .logo-head > span:last-child { letter-spacing: .14em !important; }
   .logo-cell { padding: 0 3px !important; }
   .logo-strip { --logo-h: 46px; gap: 14px !important; padding-right: 14px !important; }
 

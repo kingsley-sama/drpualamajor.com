@@ -36,7 +36,7 @@ export default function AboutPage() {
         tabs={<SectionTabs label="About" items={SECTION_TABS.about} />}
       />
 
-      <section id="about-story" style={{ padding: 'clamp(56px,7vw,96px) 0 var(--section-y)', scrollMarginTop: 112 }}>
+      <section id="about-story" style={{ padding: 'var(--section-y-after-hero) 0 var(--section-y)', scrollMarginTop: 112 }}>
         <div
           style={{
             maxWidth: 'var(--container-max)',

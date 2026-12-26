@@ -48,7 +48,7 @@ export function ContactView() {
         }
       />
 
-      <section style={{ padding: 'clamp(48px,6vw,80px) 0 var(--section-y)' }}>
+      <section style={{ padding: 'var(--section-y-after-hero) 0 var(--section-y)' }}>
         <Reveal
           style={{
             maxWidth: 'var(--container-max)',
