@@ -3,6 +3,39 @@ export const A = '/assets/';
 export const STOCK_SPEAKER = 'https://videos.pexels.com/video-files/7220082/7220082-uhd_2560_1440_25fps.mp4';
 export const HERO_POSTER = 'https://images.pexels.com/videos/7220082/pexels-photo-7220082.jpeg?auto=compress&w=1600';
 
+/**
+ * Hero footage on Cloudflare R2.
+ *
+ * Each clip exists in three cuts — portrait 1080x1920, tablet 1440x1080 and
+ * landscape 1920x1080 — so a phone is never sent a 16:9 frame to crop away.
+ * Each cut ships as VP9 WebM and H.264 MP4; the WebM is listed first because
+ * it is roughly half the bytes, and the MP4 is what Safari takes.
+ *
+ * The source files are HEVC .mov, which Firefox cannot play at all, so these
+ * are transcoded rather than the originals. Masters live in media/hero/,
+ * outside git.
+ */
+export const MEDIA_BASE = 'https://pub-dfc9eb1ee657415ba68be222630def9a.r2.dev/hero';
+
+export type HeroCut = 'portrait' | 'tablet' | 'landscape';
+
+/** Every cut of a clip, widest-first within each container. */
+export const HERO_CLIPS = {
+  church: { portrait: 'church-portrait', tablet: 'church-tablet', landscape: 'church-landscape' },
+  leadership: { portrait: 'leadership-mobile', tablet: 'leadership-tablet', landscape: 'leadership-landscape' },
+} as const satisfies Record<string, Record<HeroCut, string>>;
+
+export type HeroClip = keyof typeof HERO_CLIPS;
+
+/** The two encodings of one cut, in the order a browser should prefer them. */
+export function heroSources(clip: HeroClip, cut: HeroCut) {
+  const stem = `${MEDIA_BASE}/${HERO_CLIPS[clip][cut]}`;
+  return [
+    { src: `${stem}.webm`, type: 'video/webm' },
+    { src: `${stem}.mp4`, type: 'video/mp4' },
+  ];
+}
+
 export const R = {
   logoNavy: A + 'logo-navy.png',
   logoWhite: A + 'logo-white.png',

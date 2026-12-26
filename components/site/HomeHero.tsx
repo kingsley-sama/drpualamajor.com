@@ -1,47 +1,17 @@
 'use client';
-import { useEffect, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { HERO_POSTER, STOCK_SPEAKER } from '../../lib/content';
+import { HERO_POSTER } from '../../lib/content';
+import { HeroVideo } from './HeroVideo';
 import { navPill, navPillClass } from './nav-pill';
 
 /**
  * Full-bleed home hero.
  *
- * The background video is 2560x1440, so it is only loaded on screens wide
- * enough to warrant it, when the visitor has not asked for reduced motion and
- * is not on a metered or data-saving connection. Everywhere else the poster
- * frame is shown instead — same image, a fraction of the bytes.
+ * The background footage is the leadership clip, hosted on R2 in three cuts;
+ * HeroVideo picks the one matching the screen's shape and falls back to the
+ * poster for reduced motion or a metered connection.
  */
-const WIDE = '(min-width: 641px)';
-const REDUCED = '(prefers-reduced-motion: reduce)';
-
-function subscribeToDisplay(onChange: () => void) {
-  const queries = [window.matchMedia(WIDE), window.matchMedia(REDUCED)];
-  queries.forEach((q) => q.addEventListener('change', onChange));
-  return () => queries.forEach((q) => q.removeEventListener('change', onChange));
-}
-
-/** Wide screen, motion welcome, and not on a metered connection. */
-function shouldLoadVideo() {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  const metered = !!connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType ?? '');
-  return window.matchMedia(WIDE).matches && !window.matchMedia(REDUCED).matches && !metered;
-}
-
 export function HomeHero() {
-  const video = useRef<HTMLVideoElement | null>(null);
-  const useVideo = useSyncExternalStore(subscribeToDisplay, shouldLoadVideo, () => false);
-
-  useEffect(() => {
-    const el = video.current;
-    if (!el || !useVideo) return;
-    el.muted = true;
-    el.loop = true;
-    el.playsInline = true;
-    el.setAttribute('playsinline', '');
-    el.play().catch(() => {});
-  }, [useVideo]);
-
   return (
     <section
       className="home-hero"
@@ -68,39 +38,17 @@ export function HomeHero() {
         data-panout=""
         style={{ position: 'absolute', inset: 0, overflow: 'hidden', animation: 'dpa-panout 9s cubic-bezier(.25,.6,.2,1) both' }}
       >
-        {useVideo ? (
-          <video
-            ref={video}
-            src={STOCK_SPEAKER}
-            poster={HERO_POSTER}
-            preload="metadata"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: '60% 30%',
-              filter: 'brightness(.82) contrast(1.06) saturate(.95)',
-            }}
-          />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={HERO_POSTER}
-            alt=""
-            fetchPriority="high"
-            style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: '60% 30%',
-              filter: 'brightness(.82) contrast(1.06) saturate(.95)',
-            }}
-          />
-        )}
+        {/*
+          objectPosition is centred, unlike the stock clip it replaces: that
+          one was 16:9 on every screen and needed nudging to keep the speaker
+          in frame, whereas each cut here already matches the viewport's shape,
+          so `cover` has almost nothing to crop.
+        */}
+        <HeroVideo
+          clip="leadership"
+          poster={HERO_POSTER}
+          style={{ filter: 'brightness(.82) contrast(1.06) saturate(.95)' }}
+        />
         <div
           style={{
             position: 'absolute',

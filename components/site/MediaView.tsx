@@ -2,31 +2,26 @@
 import { useMemo, useState } from 'react';
 import { Badge, Icon, Photo } from '../ds';
 import { MEDIA_CATEGORIES, R, VIDEOS } from '../../lib/content';
+import { HeroVideo } from './HeroVideo';
 import { PageHero } from './PageHero';
 import { FilterTabs } from './SectionTabs';
 import { useSite } from './SiteProvider';
 
 /**
- * The ministry hero. This was stock footage; it now shows a real photograph of
- * Dr. Paul preaching. The ministry_video.mp4 in the media folder can replace it
- * once it has been transcoded for the web (it is 555MB, 9.3 minutes, and not
- * faststart-encoded, so a browser cannot stream it as-is).
+ * The ministry hero: the church footage from R2, in the cut that fits the
+ * screen, over the preaching photograph as its poster. The photo keeps its own
+ * object-position, which was framed for a single fixed-ratio still.
+ *
+ * Not to be confused with ministry_video.mp4 in the media folder: that is the
+ * full 9.3-minute message, still 555MB and not faststart-encoded, so it is
+ * unusable on the web until it is transcoded.
  */
 function MinistryHeroMedia() {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={R.ministryPreaching}
-      alt="Dr. Paul Amajor preaching"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        display: 'block',
-        width: '100%',
-        height: '100%',
-        objectFit: 'cover',
-        objectPosition: '50% 32%',
-      }}
+    <HeroVideo
+      clip="church"
+      poster={R.ministryPreaching}
+      posterStyle={{ objectPosition: '50% 32%' }}
     />
   );
 }
