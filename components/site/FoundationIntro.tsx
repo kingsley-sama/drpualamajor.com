@@ -14,7 +14,7 @@ import { useSite } from './SiteProvider';
 export function FoundationIntro({
   id = 'home-foundation',
   heading = 'Empowering Nigeria’s next generation.',
-  body = 'Founded by Dr. Paul, Ignite Minds Foundation equips young Nigerians with the knowledge, skills and opportunities to thrive — bridging the gap between aspiration and achievement.',
+  body = 'Founded by Dr. Amajor, Ignite Minds Foundation equips young Nigerians with the knowledge, skills and opportunities to thrive — bridging the gap between aspiration and achievement.',
 }: {
   id?: string;
   heading?: string;

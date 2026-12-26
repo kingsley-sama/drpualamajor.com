@@ -68,7 +68,7 @@ export function BookingForm() {
         </div>
         <div style={{ gridColumn: '1 / -1' }}>
           <Button type="submit" size="lg" fullWidth iconRight="arrow-right">
-            Send booking request
+            Send enquiry
           </Button>
         </div>
       </form>

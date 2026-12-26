@@ -113,7 +113,7 @@ export default function HomePage() {
               </p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: 17, lineHeight: 1.65, color: '#D4D4D4', maxWidth: 520, margin: 0 }}>
                 With decades of experience across hospitals, boardrooms, classrooms and churches in the United States and
-                Nigeria, Dr. Paul empowers the next generation of emerging leaders and organizations to break through
+                Nigeria, Dr. Amajor empowers the next generation of emerging leaders and organizations to break through
                 limitations and redefine their potential. Whether on stage, in the boardroom, or through one-to-one
                 mentorship, he shares practical wisdom that impacts lives, careers, leadership and faith — giving people
                 clear strategies and actionable steps to clarify their direction, overcome fear, and transform challenges
@@ -150,7 +150,7 @@ export default function HomePage() {
       <section style={{ padding: 'var(--section-y) 0' }}>
         <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           <Reveal style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 760 }}>
-            <Eyebrow>Work with Dr. Paul</Eyebrow>
+            <Eyebrow>Work with Dr. Amajor</Eyebrow>
             <h2 style={{ fontSize: 'var(--fs-display-l)', lineHeight: 'var(--lh-display-l)', letterSpacing: 'var(--ls-display-l)' }}>
               Three ways to grow together.
             </h2>

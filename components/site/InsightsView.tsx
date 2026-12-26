@@ -30,7 +30,7 @@ export function InsightsView() {
             Strategic Thinking for <span style={{ color: 'var(--gold-500)' }}>Purpose-Driven Living</span>
           </>
         }
-        lead="Essays on leadership, health equity, faith and purpose — from Dr. Paul’s work in hospitals, boardrooms and classrooms."
+        lead="Essays on leadership, health equity, faith and purpose — from Dr. Amajor’s work in hospitals, boardrooms and classrooms."
         image={R.photoBusy}
         tabs={<FilterTabs label="Insights" items={tabs} value={cat} onChange={setCat} anchor="insights-list" />}
       />

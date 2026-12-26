@@ -30,7 +30,7 @@ export default function MediaPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 680 }}>
             <Eyebrow>Press &amp; podcasts</Eyebrow>
             <h2 style={{ fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}>
-              Interview Dr. Paul on your show or publication.
+              Interview Dr. Amajor on your show or publication.
             </h2>
             <p style={{ color: 'var(--text-muted)' }}>Bio, headshots and talking points are available on request.</p>
           </div>

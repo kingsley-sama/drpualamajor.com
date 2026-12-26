@@ -80,7 +80,7 @@ export function HomeHero() {
           maxWidth: 'var(--container-wide)',
           margin: '0 auto',
           // The copy is bottom-anchored, so trimming the space beneath it is
-          // what moves the headline down the frame and off Dr. Paul's face.
+          // what moves the headline down the frame and off Dr. Amajor's face.
           padding: '0 var(--gutter) clamp(20px,2.4vh,40px)',
           display: 'flex',
           flexDirection: 'column',

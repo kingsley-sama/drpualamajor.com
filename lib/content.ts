@@ -229,7 +229,7 @@ export const VIDEOS: Video[] = [
     title: 'Showreel: on stage, in the boardroom, in the classroom',
     category: 'Keynotes',
     image: MINISTRY_STILL.pointing,
-    summary: 'Highlights from Dr. Paul’s keynotes, panels and leadership roundtables.',
+    summary: 'Highlights from Dr. Amajor’s keynotes, panels and leadership roundtables.',
   },
   {
     id: 'limits',
@@ -368,7 +368,7 @@ export const MODE_OPTIONS = [
 
 export const SPEAKING_FAQ = [
   {
-    question: 'Does Dr. Paul travel for events?',
+    question: 'Does Dr. Amajor travel for events?',
     answer:
       'Yes — across the United States, Nigeria and internationally. Virtual keynotes and workshops are also available.',
   },
@@ -383,7 +383,7 @@ export const SPEAKING_FAQ = [
   },
   {
     question: 'Do you speak at faith-based events?',
-    answer: 'Yes. Dr. Paul regularly ministers at churches, youth conferences and faith-centered gatherings.',
+    answer: 'Yes. Dr. Amajor regularly ministers at churches, youth conferences and faith-centered gatherings.',
   },
 ];
 
@@ -451,9 +451,9 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: 'Work with Dr. Paul',
+    title: 'Work with Dr. Amajor',
     links: [
-      { label: 'Book for your event', href: '/speaking' },
+      { label: 'Speaking enquiries', href: '/speaking' },
       { label: 'Request coaching', href: '/coaching' },
       { label: 'Ignite Minds Foundation', href: '/foundation' },
     ],
@@ -490,7 +490,7 @@ export const SECTION_TABS: Record<string, [string, string][]> = {
   speaking: [
     ['speak-overview', 'Overview'],
     ['speak-topics', 'Signature topics'],
-    ['booking', 'Book Dr. Paul'],
+    ['booking', 'Invite Dr. Amajor'],
     ['speak-faq', 'FAQ'],
   ],
   coaching: [

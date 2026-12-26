@@ -99,7 +99,7 @@ export default function AboutPage() {
             </div>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
               <Button iconRight="arrow-right" href="/speaking">
-                Book Dr. Paul
+                Start a conversation
               </Button>
               <Button variant="secondary" href="/contact?topic=Media">
                 Request media kit

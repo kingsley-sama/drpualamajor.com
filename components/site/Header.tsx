@@ -214,7 +214,7 @@ export function Header() {
                     transition: 'background 140ms',
                   }}
                 >
-                  Book Dr. Paul
+                  Invite Dr. Amajor
                 </Link>
               )}
               <a
@@ -290,7 +290,7 @@ export function Header() {
                       className={navPillClass(onAbout, light)}
                       style={navPill(onAbout, light)}
                     >
-                      About Dr. Paul
+                      About Dr. Amajor
                     </Link>
                   )}
                   {!light && (

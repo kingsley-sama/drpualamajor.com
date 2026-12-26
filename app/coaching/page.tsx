@@ -10,7 +10,7 @@ import { COACH_PILLARS, R, SECTION_TABS } from '../../lib/content';
 export const metadata: Metadata = {
   title: 'Coaching & mentorship — Dr. Paul Amajor',
   description:
-    'Work directly with Dr. Paul to gain clarity on your calling, career and next steps — with structure, accountability and confidentiality.',
+    'Work directly with Dr. Amajor to gain clarity on your calling, career and next steps — with structure, accountability and confidentiality.',
 };
 
 export default function CoachingPage() {
@@ -23,7 +23,7 @@ export default function CoachingPage() {
             Move From Potential to <span style={{ color: 'var(--gold-500)' }}>Purposeful Action</span>
           </>
         }
-        lead="Work directly with Dr. Paul to gain clarity on your calling, career and next steps — with structure, accountability and confidentiality."
+        lead="Work directly with Dr. Amajor to gain clarity on your calling, career and next steps — with structure, accountability and confidentiality."
         image={R.photoBusy}
         tabs={<SectionTabs label="Coaching" items={SECTION_TABS.coaching} />}
       />

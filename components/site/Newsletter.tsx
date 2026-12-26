@@ -33,7 +33,7 @@ export function Newsletter() {
             Lead with clarity.
           </h2>
           <p style={{ color: '#BDBDBD', maxWidth: 520 }}>
-            New essays, talks and event dates from Dr. Paul — no more than twice a month.
+            New essays, talks and event dates from Dr. Amajor — no more than twice a month.
           </p>
         </div>
         <form

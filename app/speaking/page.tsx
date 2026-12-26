@@ -44,7 +44,7 @@ export default function SpeakingPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
             <Eyebrow>Overview</Eyebrow>
             <h2 style={{ fontSize: 'var(--fs-display-l)', lineHeight: 'var(--lh-display-l)', letterSpacing: 'var(--ls-display-l)' }}>
-              Book Dr. Paul for <em className="serif">your event.</em>
+              Invite Dr. Amajor to <em className="serif">your event.</em>
             </h2>
             <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 'var(--lh-lead)', color: 'var(--text-muted)', maxWidth: 560 }}>
               Messages that blend real-world leadership, faith, and practical strategy — for conferences, corporate
@@ -57,7 +57,7 @@ export default function SpeakingPage() {
               <WatchReelButton />
             </div>
           </div>
-          <ReelTile src={R.photoBusy} alt="Dr. Paul speaking at a roundtable" />
+          <ReelTile src={R.photoBusy} alt="Dr. Amajor speaking at a roundtable" />
         </Reveal>
       </section>
 
@@ -97,7 +97,7 @@ export default function SpeakingPage() {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-            <Eyebrow>Booking request</Eyebrow>
+            <Eyebrow>Speaking enquiries</Eyebrow>
             <h2 style={{ fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}>
               Tell us about your event.
             </h2>
