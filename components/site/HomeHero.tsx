@@ -74,7 +74,9 @@ export function HomeHero() {
           width: '100%',
           maxWidth: 'var(--container-wide)',
           margin: '0 auto',
-          padding: '0 var(--gutter) clamp(40px,6vh,88px)',
+          // The copy is bottom-anchored, so trimming the space beneath it is
+          // what moves the headline down the frame and off Dr. Paul's face.
+          padding: '0 var(--gutter) clamp(20px,2.4vh,40px)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'flex-start',
@@ -122,13 +124,13 @@ export function HomeHero() {
             lineHeight: 1.6,
             color: 'rgba(255,255,255,.82)',
             maxWidth: 640,
-            marginTop: 'clamp(20px,2.2vw,28px)',
+            marginTop: 'clamp(16px,1.6vw,22px)',
             textWrap: 'pretty',
           }}
         >
           For emerging leaders and vision-driven organizations ready to grow.
         </p>
-        <div className="home-hero-cta" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 'clamp(26px,2.8vw,36px)' }}>
+        <div className="home-hero-cta" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 'clamp(20px,2vw,28px)' }}>
           <Link href="/contact" className={navPillClass(true)} style={navPill(true)}>
             Contact
           </Link>

@@ -47,6 +47,9 @@ export function MediaView() {
         }
         lead="Every talk, interview and message in one place — on leadership, health equity, faith and purpose."
         media={<MinistryHeroMedia />}
+        // Dr. Paul stands high and left in this footage, so the centred
+        // headline crossed his head at the default spacing.
+        tabsSpace="clamp(20px,2.2vw,30px)"
         tabs={<FilterTabs label="Media" items={tabs} value={cat} onChange={setCat} anchor="media-list" />}
       />
 

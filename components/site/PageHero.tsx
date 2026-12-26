@@ -32,6 +32,13 @@ export function PageHero({
   /** Softens the scrim by carrying contrast on the type itself. */
   textShadow = false,
   tabs,
+  /**
+   * Space above and below the tab bar. The copy sits at the bottom of the
+   * band, so a smaller value here is what lets the headline ride lower in the
+   * frame — worth passing when the subject's head is high in the shot and the
+   * type would otherwise cross their face.
+   */
+  tabsSpace = 'clamp(40px,5vw,64px)',
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -48,6 +55,7 @@ export function PageHero({
   shade?: string;
   textShadow?: boolean;
   tabs?: ReactNode;
+  tabsSpace?: string;
 }) {
   const center = align === 'center';
   const shadow = textShadow
@@ -154,8 +162,8 @@ export function PageHero({
             position: 'relative',
             width: '100%',
             maxWidth: 'var(--container-max)',
-            margin: 'clamp(40px,5vw,64px) auto 0',
-            padding: '0 var(--gutter) clamp(40px,5vw,64px)',
+            margin: `${tabsSpace} auto 0`,
+            padding: `0 var(--gutter) ${tabsSpace}`,
             display: 'flex',
             justifyContent: 'center',
           }}
