@@ -4,6 +4,7 @@ import { Badge, Icon, Photo } from '../ds';
 import { MEDIA_CATEGORIES, R, VIDEOS } from '../../lib/content';
 import { HeroVideo } from './HeroVideo';
 import { PageHero } from './PageHero';
+import { Reveal } from './Reveal';
 import { FilterTabs } from './SectionTabs';
 import { useSite } from './SiteProvider';
 
@@ -46,6 +47,7 @@ export function MediaView() {
           </>
         }
         lead="Every talk, interview and message in one place — on leadership, health equity, faith and purpose."
+        className="ministry-hero"
         media={<MinistryHeroMedia />}
         // Dr. Paul stands high and left in this footage, so the centred
         // headline crossed his head at the default spacing.
@@ -56,7 +58,7 @@ export function MediaView() {
       <section id="media-list" style={{ padding: 'clamp(48px,6vw,80px) 0 var(--section-y)', scrollMarginTop: 112 }}>
         <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           {featured && (
-            <div
+            <Reveal
               onClick={() => play(featured)}
               style={{
                 display: 'grid',
@@ -94,9 +96,10 @@ export function MediaView() {
                 <h2 style={{ fontSize: 'var(--fs-h2)', lineHeight: 'var(--lh-h2)', letterSpacing: 'var(--ls-h2)' }}>{featured.title}</h2>
                 <p style={{ color: 'var(--text-muted)' }}>{featured.summary}</p>
               </div>
-            </div>
+            </Reveal>
           )}
-          <div
+          <Reveal
+            delay={90}
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))',
@@ -138,7 +141,7 @@ export function MediaView() {
                 </div>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

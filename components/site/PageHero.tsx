@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Reveal } from './Reveal';
 
 const sectionStyle: React.CSSProperties = {
   position: 'relative',
@@ -96,7 +97,7 @@ export function PageHero({
             'linear-gradient(to bottom,rgba(0,0,0,.62) 0%,rgba(0,0,0,.38) 30%,rgba(0,0,0,.5) 62%,#000000 100%)',
         }}
       />
-      <div
+      <Reveal
         className="page-hero-copy"
         style={{
           position: 'relative',
@@ -154,10 +155,12 @@ export function PageHero({
         >
           {lead}
         </p>
-      </div>
+      </Reveal>
       {tabs && (
-        <div
+        <Reveal
           className="page-hero-tabs scroll-fade"
+          // settles just after the headline above it
+          delay={140}
           style={{
             position: 'relative',
             width: '100%',
@@ -169,7 +172,7 @@ export function PageHero({
           }}
         >
           {tabs}
-        </div>
+        </Reveal>
       )}
     </section>
   );

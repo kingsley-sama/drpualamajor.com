@@ -1,7 +1,6 @@
 export const A = '/assets/';
 
 export const STOCK_SPEAKER = 'https://videos.pexels.com/video-files/7220082/7220082-uhd_2560_1440_25fps.mp4';
-export const HERO_POSTER = 'https://images.pexels.com/videos/7220082/pexels-photo-7220082.jpeg?auto=compress&w=1600';
 
 /**
  * Hero footage on Cloudflare R2.
@@ -26,6 +25,17 @@ export const HERO_CLIPS = {
 } as const satisfies Record<string, Record<HeroCut, string>>;
 
 export type HeroClip = keyof typeof HERO_CLIPS;
+
+/**
+ * The still a hero shows before its first video frame decodes, and the image
+ * reduced-motion and data-saving visitors get instead of the clip.
+ *
+ * It is frame 0 of the matching cut, so the still and the footage are the same
+ * picture — nothing shifts when playback starts.
+ */
+export function heroPoster(clip: HeroClip, cut: HeroCut) {
+  return `${MEDIA_BASE}/posters/${clip}-${cut}.jpg`;
+}
 
 /** The two encodings of one cut, in the order a browser should prefer them. */
 export function heroSources(clip: HeroClip, cut: HeroCut) {

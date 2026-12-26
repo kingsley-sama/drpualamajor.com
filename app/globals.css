@@ -44,6 +44,31 @@ a:hover { color: var(--navy-700); }
   [data-panout], [data-marquee] { animation: none !important; }
 }
 
+
+/* ---- scroll reveal ----
+   Content rises and fades in once, as it reaches the fold. The hidden state
+   is gated on the data-reveal-ready flag that an inline script in the head sets
+   before first paint: without JS the flag never appears, the rules below
+   never match, and every page reads as plain static content.
+   RevealScope marks each element data-revealed as it comes into view. */
+html[data-reveal-ready] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-shift, 26px), 0);
+}
+html[data-reveal-ready] [data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+  /* a long, decelerating ease: fast to start, settling rather than stopping */
+  transition:
+    opacity var(--reveal-time, 900ms) cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms),
+    transform var(--reveal-time, 900ms) cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms);
+}
+/* content the viewport jumped past: present, with no animation to catch up on */
+html[data-reveal-ready] [data-reveal][data-reveal-instant] { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveal-ready] [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
 .dpa-marquee { display: flex; width: max-content; animation: dpa-marquee 60s linear infinite; }
 .dpa-marquee:hover { animation-play-state: paused; }
 
@@ -84,6 +109,10 @@ a:hover { color: var(--navy-700); }
 
 /* Default inner-page hero band; shorter on phones, where 82vh is most of the screen. */
 .page-hero { min-height: clamp(600px, 82vh, 780px); padding-top: clamp(150px, 16vw, 200px); }
+/* The ministry band runs taller than the other inner pages: its footage is
+   a wide room and Dr. Paul stands high in frame, so the extra height is
+   what carries the headline down clear of him. */
+.ministry-hero { min-height: clamp(640px, 94vh, 900px); }
 @media (max-width: 640px) {
   /* Partner marquee: smaller marks and tighter spacing on a phone. */
   .logo-section { padding: 22px 0 !important; }
@@ -119,6 +148,8 @@ a:hover { color: var(--navy-700); }
 
 @media (max-width: 640px) {
   .page-hero { min-height: 66vh; padding-top: 104px; }
+  /* taller than the rest here too, but nothing like the desktop band */
+  .ministry-hero { min-height: 74vh; }
   .page-hero-tabs { padding-bottom: 28px !important; margin-top: 24px !important; justify-content: flex-start !important; }
   /* Centred text over a centred subject fights the photo and wraps raggedly.
      Left-aligned copy reads better and keeps the face clear. */

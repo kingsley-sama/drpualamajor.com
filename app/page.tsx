@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArticleCard, Eyebrow, Icon, TextLink } from '../components/ds';
+import { Reveal } from '../components/site/Reveal';
 import { HomeHero } from '../components/site/HomeHero';
 import { LogoMarquee } from '../components/site/LogoMarquee';
 import { WatchSection } from '../components/site/WatchSection';
@@ -45,7 +46,7 @@ export default function HomePage() {
             alignItems: 'start',
           }}
         >
-          <div style={{ position: 'relative', paddingBottom: 58 }}>
+          <Reveal style={{ position: 'relative', paddingBottom: 58 }}>
             <div style={{ aspectRatio: '510/664', width: '100%', background: '#141414' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -83,8 +84,12 @@ export default function HomePage() {
                 Dr. Paul Amajor, MD, FACHE
               </span>
             </div>
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px,4vw,52px)', paddingTop: 4 }}>
+          </Reveal>
+          <Reveal
+            // trails the portrait beside it, so the pair reads left to right
+            delay={110}
+            style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px,4vw,52px)', paddingTop: 4 }}
+          >
             <h2
               style={{
                 fontFamily: 'var(--font-sans)',
@@ -135,7 +140,7 @@ export default function HomePage() {
             >
               Learn More
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -144,12 +149,12 @@ export default function HomePage() {
       {/* Services */}
       <section style={{ padding: 'var(--section-y) 0' }}>
         <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 760 }}>
+          <Reveal style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 760 }}>
             <Eyebrow>Work with Dr. Paul</Eyebrow>
             <h2 style={{ fontSize: 'var(--fs-display-l)', lineHeight: 'var(--lh-display-l)', letterSpacing: 'var(--ls-display-l)' }}>
               Three ways to grow together.
             </h2>
-          </div>
+          </Reveal>
           <div
             style={{
               display: 'grid',
@@ -158,9 +163,11 @@ export default function HomePage() {
               marginTop: 'var(--space-12)',
             }}
           >
-            {serviceCards.map((c) => (
-              <div
+            {serviceCards.map((c, i) => (
+              <Reveal
                 key={c.title}
+                // each card a beat behind the last, so the row arrives as a run
+                delay={i * 90}
                 style={{
                   position: 'relative',
                   minHeight: 'clamp(440px,38vw,520px)',
@@ -212,9 +219,11 @@ export default function HomePage() {
                     {c.cta} <Icon name="arrow-right" size={18} />
                   </Link>
                 </div>
-              </div>
+              </Reveal>
             ))}
-            <div
+            <Reveal
+              // last in the run of cards above it
+              delay={serviceCards.length * 90}
               style={{
                 position: 'relative',
                 minHeight: 'clamp(440px,38vw,520px)',
@@ -280,7 +289,7 @@ export default function HomePage() {
                   Explore the foundation
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -291,7 +300,7 @@ export default function HomePage() {
       {/* Insights */}
       <section style={{ padding: 'var(--section-y) 0' }}>
         <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
+          <Reveal style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 760 }}>
               <Eyebrow>Insights</Eyebrow>
               <h2 style={{ fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}>
@@ -299,8 +308,11 @@ export default function HomePage() {
               </h2>
             </div>
             <TextLink href="/insights">View all insights</TextLink>
-          </div>
-          <div
+          </Reveal>
+          <Reveal
+            // the row of cards as one move: ArticleCard is a design-system
+            // component, and one Reveal per card would take its place in the grid
+            delay={90}
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))',
@@ -320,7 +332,7 @@ export default function HomePage() {
                 href={`/insights/${a.id}`}
               />
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 

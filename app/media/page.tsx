@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Button, Eyebrow } from '../../components/ds';
 import { MediaView } from '../../components/site/MediaView';
+import { Reveal } from '../../components/site/Reveal';
 import { Newsletter } from '../../components/site/Newsletter';
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export default function MediaPage() {
       <MediaView />
 
       <section style={{ padding: 'var(--section-y) 0', background: 'var(--paper)' }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-max)',
             margin: '0 auto',
@@ -41,7 +42,7 @@ export default function MediaPage() {
               YouTube channel
             </Button>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <Newsletter />

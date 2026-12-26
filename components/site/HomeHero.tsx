@@ -1,6 +1,5 @@
 'use client';
 import Link from 'next/link';
-import { HERO_POSTER } from '../../lib/content';
 import { HeroVideo } from './HeroVideo';
 import { navPill, navPillClass } from './nav-pill';
 
@@ -24,8 +23,14 @@ export function HomeHero() {
           '--navy-200': '#D4D4D4',
           '--navy-100': '#ECECEA',
           position: 'relative',
-          minHeight: 'max(680px,100svh)',
-          paddingTop: 'clamp(140px,14vw,180px)',
+          // The floor keeps the copy from being clipped by the overflow:hidden
+          // below it on a short window; beyond that the hero is exactly the
+          // viewport, never taller.
+          minHeight: 'max(620px,100svh)',
+          // Capped by height as well as width. The clamp alone is driven by
+          // width, so a wide but short window — a laptop with a half-height
+          // browser — took the full 180px and pushed the hero past the fold.
+          paddingTop: 'min(clamp(140px,14vw,180px),19vh)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'flex-end',
@@ -46,7 +51,6 @@ export function HomeHero() {
         */}
         <HeroVideo
           clip="leadership"
-          poster={HERO_POSTER}
           style={{ filter: 'brightness(.82) contrast(1.06) saturate(.95)' }}
         />
         <div

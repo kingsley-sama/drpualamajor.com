@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Badge, Button, Eyebrow, Photo } from '../../components/ds';
 import { PageHero } from '../../components/site/PageHero';
+import { Reveal } from '../../components/site/Reveal';
 import { SectionTabs } from '../../components/site/SectionTabs';
 import { LogoMarquee } from '../../components/site/LogoMarquee';
 import { FoundationIntro } from '../../components/site/FoundationIntro';
@@ -47,7 +48,7 @@ export default function AboutPage() {
             alignItems: 'start',
           }}
         >
-          <div className="about-story-photo">
+          <Reveal className="about-story-photo">
             <Photo
               src={R.drPaulRelaxed}
               ratio="4/5"
@@ -55,8 +56,12 @@ export default function AboutPage() {
               placeholder="Portrait — environmental, natural light"
               caption="Dr. Paul Amajor, MD, FACHE"
             />
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 24, fontSize: 'var(--fs-body-l)', lineHeight: 'var(--lh-body-l)' }}>
+          </Reveal>
+          <Reveal
+            // trails the portrait beside it
+            delay={110}
+            style={{ display: 'flex', flexDirection: 'column', gap: 24, fontSize: 'var(--fs-body-l)', lineHeight: 'var(--lh-body-l)' }}
+          >
             <Eyebrow>My story</Eyebrow>
             <p style={{ fontSize: 'var(--fs-lead)', color: 'var(--navy-900)', fontWeight: 500 }}>
               As a healthcare leader, philanthropist, executive strategist, and faith-driven speaker, I have the privilege
@@ -100,12 +105,12 @@ export default function AboutPage() {
                 Request media kit
               </Button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section id="about-award" style={{ padding: 'var(--section-y) 0', background: '#000000', scrollMarginTop: 112 }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-max)',
             margin: '0 auto',
@@ -129,7 +134,7 @@ export default function AboutPage() {
           >
             White House Lifetime Achievement Award for community service
           </h2>
-        </div>
+        </Reveal>
       </section>
 
       <FoundationIntro
