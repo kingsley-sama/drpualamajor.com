@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ArticleCard, Input } from '../ds';
 import { ARTICLES, INSIGHT_CATEGORIES, R } from '../../lib/content';
 import { PageHero } from './PageHero';
+import { Reveal } from './Reveal';
 import { FilterTabs } from './SectionTabs';
 
 export function InsightsView() {
@@ -35,7 +36,7 @@ export function InsightsView() {
       />
 
       <section id="insights-list" style={{ padding: 'clamp(48px,6vw,80px) 0 var(--section-y)', scrollMarginTop: 112 }}>
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
+        <Reveal style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
             <div style={{ flex: '1 1 300px', minWidth: 0 }}>
               <h2 style={{ fontSize: 'var(--fs-h2)', lineHeight: 'var(--lh-h2)', letterSpacing: 'var(--ls-h2)' }}>Latest insights</h2>
@@ -89,7 +90,7 @@ export function InsightsView() {
               />
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { HeroVideo } from './HeroVideo';
+import { Reveal } from './Reveal';
 import { navPill, navPillClass } from './nav-pill';
 
 /**
@@ -71,7 +72,7 @@ export function HomeHero() {
         }}
       />
 
-      <div
+      <Reveal
         className="home-hero-copy"
         style={{
           position: 'relative',
@@ -142,7 +143,7 @@ export function HomeHero() {
             Ministry
           </Link>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

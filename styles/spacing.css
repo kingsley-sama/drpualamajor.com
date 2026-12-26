@@ -1,6 +1,16 @@
 :root{
 --space-0:0;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;--space-16:64px;--space-20:80px;--space-24:96px;--space-32:128px;--space-40:160px;
---container-max:1240px;--container-narrow:760px;--container-wide:1440px;--gutter:clamp(20px,4vw,40px); /* @kind spacing */
+/* The gutter tracks the viewport at 5.6vw rather than 4vw, because the old
+   curve gave a tablet proportionally less air than a phone: 4vw only cleared
+   the 20px floor above 500px, so a 375px phone got 5.3% of its width and a
+   1024px iPad got 4.0%. The tightest point of all was just under the
+   container's own width, at 3.3%, where the gutter had already capped out but
+   the container was not yet narrower than the window.
+
+   container-max moves 1240 -> 1280 to absorb the 20px the gutter gained on
+   each side, so the content column and the margins on a wide desktop are
+   exactly what they were; everything below it gains. */
+--container-max:1280px;--container-narrow:760px;--container-wide:1440px;--gutter:clamp(22px,5.6vw,60px); /* @kind spacing */
 
 --section-y:clamp(72px,10vw,136px); /* @kind spacing */
 --section-y-tight:clamp(48px,6vw,80px); /* @kind spacing */

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArticleCard, Badge, Button, Photo, Quote } from '../../../components/ds';
+import { Reveal } from '../../../components/site/Reveal';
 import { ShareRow } from '../../../components/site/ShareRow';
 import { Newsletter } from '../../../components/site/Newsletter';
 import { ARTICLES } from '../../../lib/content';
@@ -27,7 +28,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       {/* clears the fixed header, as the artifact's nav spacer did on pages without a hero */}
       <div style={{ height: 104, background: 'var(--white)' }} />
       <section style={{ padding: 'clamp(48px,7vw,96px) 0 var(--space-12)' }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-narrow)',
             margin: '0 auto',
@@ -59,7 +60,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
             <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--navy-900)' }}>By Dr. Paul Amajor</span>
             <ShareRow />
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <div style={{ maxWidth: 1040, margin: '0 auto', padding: '0 var(--gutter)' }}>
@@ -67,7 +68,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
       </div>
 
       <section style={{ padding: 'var(--space-16) 0 var(--section-y)' }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-narrow)',
             margin: '0 auto',
@@ -86,11 +87,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
           <Quote variant="inline" align="left">
             Clarity doesn’t always come instantly — but it always comes to those who keep walking.
           </Quote>
-        </div>
+        </Reveal>
       </section>
 
       <section style={{ padding: 'var(--section-y) 0', background: 'var(--paper)' }}>
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
+        <Reveal style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           <h2 style={{ fontSize: 'var(--fs-h2)', marginBottom: 'var(--space-10)' }}>Keep reading</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 32 }}>
             {more.map((a) => (
@@ -107,7 +108,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
               />
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <Newsletter />

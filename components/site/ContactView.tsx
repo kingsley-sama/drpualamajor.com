@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { Button, Icon, Input, Tag, Textarea } from '../ds';
 import { CONTACT_LINES, CONTACT_PLACEHOLDERS, ENQUIRIES, R } from '../../lib/content';
 import { PageHero } from './PageHero';
+import { Reveal } from './Reveal';
 import { FilterTabs } from './SectionTabs';
 
 export function ContactView() {
@@ -48,7 +49,7 @@ export function ContactView() {
       />
 
       <section style={{ padding: 'clamp(48px,6vw,80px) 0 var(--section-y)' }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-max)',
             margin: '0 auto',
@@ -169,7 +170,7 @@ export function ContactView() {
               </Button>
             </form>
           )}
-        </div>
+        </Reveal>
       </section>
     </>
   );

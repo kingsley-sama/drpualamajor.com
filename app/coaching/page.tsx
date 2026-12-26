@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Eyebrow, PillarCard, Quote } from '../../components/ds';
 import { PageHero } from '../../components/site/PageHero';
+import { Reveal } from '../../components/site/Reveal';
 import { SectionTabs } from '../../components/site/SectionTabs';
 import { CoachingForm } from '../../components/site/CoachingForm';
 import { Newsletter } from '../../components/site/Newsletter';
@@ -28,7 +29,7 @@ export default function CoachingPage() {
       />
 
       <section id="coach-areas" style={{ padding: 'var(--section-y) 0', background: 'var(--paper)', scrollMarginTop: 112 }}>
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
+        <Reveal style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <Eyebrow>What we work on</Eyebrow>
             <h2 style={{ fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}>
@@ -47,11 +48,11 @@ export default function CoachingPage() {
               <PillarCard key={p.n} number={p.n} icon={p.icon} title={p.title} body={p.body} />
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section id="coach-who" style={{ padding: 'var(--section-y) 0', scrollMarginTop: 112 }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-max)',
             margin: '0 auto',
@@ -78,7 +79,7 @@ export default function CoachingPage() {
             </div>
           </div>
           <CoachingForm />
-        </div>
+        </Reveal>
       </section>
 
       <Newsletter />

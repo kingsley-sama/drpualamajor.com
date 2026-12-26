@@ -37,6 +37,62 @@ export function heroPoster(clip: HeroClip, cut: HeroCut) {
   return `${MEDIA_BASE}/posters/${clip}-${cut}.jpg`;
 }
 
+/**
+ * Stills from the church shoot, cropped to 16:9 for the video tiles.
+ *
+ * The originals are phone HEIC, which no browser decodes, and portrait, which
+ * a 16:9 tile keeps less than half of — so each was cropped on its own subject
+ * rather than down the middle.
+ */
+const MINISTRY = `${MEDIA_BASE.replace('/hero', '')}/photos/ministry`;
+
+/**
+ * The portraits behind the three "ways to grow together" cards on the home
+ * page, cropped to the card's own 5:7 rather than left to crop themselves.
+ *
+ * The ministry card had been showing a boardroom meeting with a US flag in
+ * it, which said nothing about ministry; the coaching card had a casual
+ * portrait where the studio shoot had a far better one.
+ */
+export const HOME_CARD = {
+  ministry: `${MEDIA_BASE.replace('/hero', '')}/photos/cards/home-card-ministry.jpg`,
+  coaching: `${MEDIA_BASE.replace('/hero', '')}/photos/cards/home-card-coaching-seated.jpg`,
+} as const;
+
+export const MINISTRY_STILL = {
+  /** Mid-sermon, arm out over the congregation. */
+  pointing: `${MINISTRY}/ministry-pointing.jpg`,
+  /** At the pulpit, the crest and flags behind him. */
+  pulpit: `${MINISTRY}/ministry-pulpit.jpg`,
+  /** Head bowed, hand raised in prayer. */
+  prayer: `${MINISTRY}/ministry-prayer.jpg`,
+  /** Chin lifted, mid-line. */
+  uplifted: `${MINISTRY}/ministry-uplifted.jpg`,
+  /** Looking up, warm light. */
+  lookingUp: `${MINISTRY}/ministry-looking-up.jpg`,
+  /** Profile, speaking into the mic. */
+  profileMic: `${MINISTRY}/ministry-profile-mic.jpg`,
+  /** Reading from the open Bible. */
+  bible: `${MINISTRY}/ministry-bible.jpg`,
+  /** Scripture on the screen behind him. */
+  scripture: `${MINISTRY}/ministry-scripture.jpg`,
+  /** Head bowed over the lectern. */
+  bowed: `${MINISTRY}/ministry-bowed.jpg`,
+  /** Close, holding the mic. */
+  mic: `${MINISTRY}/ministry-mic.jpg`,
+  /** Mid-sentence, smiling. */
+  speaking: `${MINISTRY}/ministry-speaking.jpg`,
+  /** Profile, gesturing. */
+  profile: `${MINISTRY}/ministry-profile.jpg`,
+  /**
+   * Not from the church shoot: at a lectern with a mic, and mid-conversation
+   * round a table. The keynote and interview tiles sit next to each other, and
+   * two near-identical chin-up portraits from the same shoot read as one photo.
+   */
+  keynotePodium: `${MINISTRY}/video-keynote-podium.jpg`,
+  interviewTable: `${MINISTRY}/video-interview-table.jpg`,
+} as const;
+
 /** The two encodings of one cut, in the order a browser should prefer them. */
 export function heroSources(clip: HeroClip, cut: HeroCut) {
   const stem = `${MEDIA_BASE}/${HERO_CLIPS[clip][cut]}`;
@@ -143,13 +199,14 @@ export const VIDEOS: Video[] = [
     id: 'reel',
     title: 'Showreel: on stage, in the boardroom, in the classroom',
     category: 'Keynotes',
-    image: R.photoBusy,
+    image: MINISTRY_STILL.pointing,
     summary: 'Highlights from Dr. Paul’s keynotes, panels and leadership roundtables.',
   },
   {
     id: 'limits',
     title: 'Breaking limitations as an emerging leader',
     category: 'Keynotes',
+    image: MINISTRY_STILL.keynotePodium,
     placeholder: 'Keynote still',
     summary: 'On the quiet beliefs that keep capable people small — and how to replace them.',
   },
@@ -164,6 +221,7 @@ export const VIDEOS: Video[] = [
     id: 'busy',
     title: 'From busy to purposeful',
     category: 'Interviews',
+    image: MINISTRY_STILL.interviewTable,
     placeholder: 'Interview still',
     summary: 'A conversation on intentional, purpose-driven leadership.',
   },
@@ -171,6 +229,7 @@ export const VIDEOS: Video[] = [
     id: 'faith',
     title: 'Faith at work, without compromise',
     category: 'Ministry',
+    image: MINISTRY_STILL.prayer,
     placeholder: 'Sermon still',
     summary: 'Integrating conviction and excellence in professional life.',
   },
@@ -178,6 +237,7 @@ export const VIDEOS: Video[] = [
     id: 'equity',
     title: 'Leading for health equity',
     category: 'Panels',
+    image: MINISTRY_STILL.profileMic,
     placeholder: 'Panel still',
     summary: 'Executive strategy for healthcare organizations that serve every community.',
   },
@@ -185,6 +245,7 @@ export const VIDEOS: Video[] = [
     id: 'clarity',
     title: 'Finding clarity in seasons of transition',
     category: 'Ministry',
+    image: MINISTRY_STILL.pulpit,
     placeholder: 'Sermon still',
     summary: 'Walking wisely between one door closing and the next opening.',
   },

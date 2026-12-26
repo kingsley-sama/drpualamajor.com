@@ -7,7 +7,7 @@ import { WatchSection } from '../components/site/WatchSection';
 import { FoundationIntro } from '../components/site/FoundationIntro';
 import { RotatingQuote } from '../components/site/RotatingQuote';
 import { Newsletter } from '../components/site/Newsletter';
-import { ARTICLES, R } from '../lib/content';
+import { ARTICLES, HOME_CARD, R } from '../lib/content';
 import { FDN, RULE_BARS, actionButton } from '../lib/foundation-theme';
 
 const serviceCards = [
@@ -16,14 +16,14 @@ const serviceCards = [
     body: 'Messages that blend real-world leadership, faith, and practical strategy — helping audiences break limitations and pursue purpose with clarity.',
     cta: 'Explore the ministry',
     href: '/media',
-    image: R.photoBusy,
+    image: HOME_CARD.ministry,
   },
   {
     title: '1:1 coaching & mentorship',
     body: 'Gain clarity on your calling, career, and next steps. Confront fears, sharpen your focus, and build habits that move you to purposeful action.',
     cta: 'Request a session',
     href: '/coaching',
-    image: R.drPaulStanding,
+    image: HOME_CARD.coaching,
   },
 ];
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Accordion, Button, Eyebrow, PillarCard } from '../../components/ds';
 import { PageHero } from '../../components/site/PageHero';
+import { Reveal } from '../../components/site/Reveal';
 import { SectionTabs } from '../../components/site/SectionTabs';
 import { BookingForm } from '../../components/site/BookingForm';
 import { ReelTile, WatchReelButton } from '../../components/site/PlayTile';
@@ -29,7 +30,7 @@ export default function SpeakingPage() {
       />
 
       <section id="speak-overview" style={{ padding: 'clamp(56px,7vw,96px) 0 var(--space-16)', scrollMarginTop: 112 }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-max)',
             margin: '0 auto',
@@ -57,11 +58,11 @@ export default function SpeakingPage() {
             </div>
           </div>
           <ReelTile src={R.photoBusy} alt="Dr. Paul speaking at a roundtable" />
-        </div>
+        </Reveal>
       </section>
 
       <section id="speak-topics" style={{ padding: 'var(--section-y) 0', background: 'var(--paper)', scrollMarginTop: 112 }}>
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
+        <Reveal style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter)' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <Eyebrow>Signature topics</Eyebrow>
             <h2 style={{ fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-h1)', letterSpacing: 'var(--ls-h1)' }}>
@@ -80,11 +81,11 @@ export default function SpeakingPage() {
               <PillarCard key={t.n} number={t.n} title={t.title} body={t.body} />
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section id="booking" style={{ padding: 'var(--section-y) 0', scrollMarginTop: 112 }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-max)',
             margin: '0 auto',
@@ -132,11 +133,11 @@ export default function SpeakingPage() {
             </div>
           </div>
           <BookingForm />
-        </div>
+        </Reveal>
       </section>
 
       <section id="speak-faq" style={{ padding: 'var(--section-y) 0', background: 'var(--paper)', scrollMarginTop: 112 }}>
-        <div
+        <Reveal
           style={{
             maxWidth: 'var(--container-narrow)',
             margin: '0 auto',
@@ -151,7 +152,7 @@ export default function SpeakingPage() {
             <h2 style={{ fontSize: 'var(--fs-h2)', lineHeight: 'var(--lh-h2)', letterSpacing: 'var(--ls-h2)' }}>Before you book</h2>
           </div>
           <Accordion items={SPEAKING_FAQ} />
-        </div>
+        </Reveal>
       </section>
 
       <Newsletter />
